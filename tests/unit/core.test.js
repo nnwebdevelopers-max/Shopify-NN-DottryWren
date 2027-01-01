@@ -51,3 +51,33 @@ test('works out how many gift wraps the cart needs', () => {
   ];
   assert.deepEqual(core.wrapsNeeded(items, 9), { need: 2, have: 5 });
 });
+
+const shelf = [
+  { h: 'tee', t: 'Tees', o: ['Color', 'Size'], v: [{ i: 1, a: true, p: 2600, o: ['Pink', 'Small'] }, { i: 2, a: false, p: 2600, o: ['Pink', 'XL'] }, { i: 3, a: true, p: 2800, o: ['Aqua', 'Large'] }] },
+  { h: 'mug', t: 'Mugs', o: ['Color', 'Gift box'], v: [{ i: 4, a: true, p: 1800, o: ['Pink', 'No'] }, { i: 5, a: true, p: 2100, o: ['Pink', 'Yes'] }] },
+  { h: 'card', t: 'Cards', o: [], v: [{ i: 6, a: true, p: 1400, o: [] }] },
+];
+const handles = (chosen, limits) => core.filterItems(shelf, chosen, limits).map((x) => x.item.h + x.variant.i);
+
+test('filters products by variant choices that exist together', () => {
+  assert.deepEqual(handles({ 'option:color': ['Pink'] }), ['tee1', 'mug4']);
+  assert.deepEqual(handles({ 'option:color': ['Aqua'], 'option:size': ['Small'] }), []);
+  assert.deepEqual(handles({ 'option:color': ['Aqua', 'Pink'], 'option:size': ['Large'] }), ['tee3']);
+  assert.deepEqual(handles({ type: ['Mugs', 'Cards'] }), ['mug4', 'card6']);
+});
+
+test('applies stock and price to the same variant as the other filters', () => {
+  assert.deepEqual(handles({ 'option:size': ['XL'] }, { stock: ['1'] }), []);
+  assert.deepEqual(handles({ 'option:size': ['XL'] }, { stock: ['0'] }), ['tee2']);
+  assert.deepEqual(handles({ 'option:color': ['Pink'] }, { max: 2000 }), ['mug4']);
+});
+
+test('lists filter groups with counts, sizes in order, and yes/no marked', () => {
+  const groups = core.filterGroups(shelf, { 'option:color': ['Pink'] });
+  const get = (k) => groups.find((g) => g.key === k);
+  assert.deepEqual(get('option:size').values.map((v) => v.value), ['Small', 'Large', 'XL']);
+  assert.deepEqual(get('option:color').values.map((v) => [v.value, v.count, v.on]), [['Aqua', 1, false], ['Pink', 2, true]]);
+  assert.equal(get('option:size').values.find((v) => v.value === 'Large').count, 0);
+  assert.equal(get('option:gift box').yesNo, true);
+  assert.equal(get('option:color').yesNo, false);
+});

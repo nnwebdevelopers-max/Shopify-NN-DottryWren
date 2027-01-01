@@ -1,0 +1,8 @@
+{%- comment -%} One product as JSON: handle, type, option names, swatch colors, variants. product, swatches {%- endcomment -%}
+{"h":{{ product.handle | json }},"t":{{ product.type | json }},"o":{% if product.has_only_default_variant %}[]{% else %}{{ product.options | json }}{% endif %},"s":{
+{%- assign first = true -%}
+{%- for option in product.options_with_values -%}
+  {%- assign name = option.name | downcase -%}
+  {%- for s in swatches -%}{%- assign one = s | strip -%}{%- if one == name -%}{%- for value in option.values -%}{%- capture paint -%}{% render 'swatch', value: value, option_value: value %}{%- endcapture -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}{{ value | append: '' | json }}:{{ paint | strip | json }}{%- endfor -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+},"v":[{%- for v in product.variants -%}{"i":{{ v.id }},"a":{{ v.available }},"p":{{ v.price }},"o":{% if product.has_only_default_variant %}[]{% else %}{{ v.options | json }}{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}

@@ -494,7 +494,7 @@
     const box = $('#quick-view');
     b.setAttribute('aria-busy', 'true');
     try {
-      const html = await (await fetch(`${b.dataset.quickView.split('?')[0]}?section_id=quick-view`)).text();
+      const html = await (await fetch(`${b.dataset.quickView.split('?')[0]}?section_id=quick-view${(b.dataset.quickView.match(/variant=\d+/) || []).map((v) => '&' + v).join('')}`)).text();
       const view = $('.qvd', parse(html));
       if (!view) throw new Error(text.error);
       $('[data-quick]', box).replaceChildren(view);
@@ -508,8 +508,8 @@
 
   /* ---------- Wishlist and compare ---------- */
   const fragments = {};
-  const fragment = (handle) => (fragments[handle] = fragments[handle] || fetch(`${data.root.replace(/\/$/, '')}/products/${handle}?section_id=product-fragment`).then((r) => (r.ok ? r.text() : '')).then(parse));
-  const piece = async (handle, kind) => { const el = $(`[data-fragment="${kind}"]`, await fragment(handle)); return el ? el.firstElementChild.cloneNode(true) : null; };
+  const fragment = (handle, variant) => (fragments[handle + (variant || '')] = fragments[handle + (variant || '')] || fetch(`${data.root.replace(/\/$/, '')}/products/${handle}?section_id=product-fragment${variant ? '&variant=' + variant : ''}`).then((r) => (r.ok ? r.text() : '')).then(parse));
+  const piece = async (handle, kind, variant) => { const el = $(`[data-fragment="${kind}"]`, await fragment(handle, variant)); return el ? el.firstElementChild.cloneNode(true) : null; };
 
   function paintLists() {
     const wish = store.get('wish'), comp = store.get('compare');
@@ -573,20 +573,111 @@
   /* ---------- Product lists: filters, sorting, pages, view ---------- */
   const listing = $('[data-listing]');
   let listTurn = 0;
+
+  /* Variant filters for stores without the Search & Discovery app. Shopify ignores these, so the script reads a
+     short index of the collection and filters it here. The addresses match Shopify's, so links keep working later. */
+  const OPTION = 'filter.v.option.', TYPE = 'filter.p.product_type';
+  const indexes = {};
+  function readIndex(url) {
+    const u = new URL(url, location.href);
+    [...u.searchParams.keys()].forEach((k) => { if (k === 'page' || k === TYPE || k.startsWith(OPTION) || k.startsWith('filter.v.availability') || k.startsWith('filter.v.price')) u.searchParams.delete(k); });
+    u.searchParams.set('section_id', 'collection-index');
+    const get = async (n) => { u.searchParams.set('page', n); const el = $('[data-index-json]', parse(await (await fetch(u)).text())); return JSON.parse(el.textContent); };
+    const key = u.toString();
+    return (indexes[key] = indexes[key] || (async () => {
+      const one = await get(1), more = [];
+      for (let n = 2; n <= one.pages; n++) more.push(get(n));
+      return one.items.concat(...(await Promise.all(more)).map((x) => x.items));
+    })().catch((e) => { delete indexes[key]; throw e; }));
+  }
+
+  async function addVariantFilters(body, url) {
+    const own = (body.dataset.own || '').split(' '), form = $('[data-filters] .det', body);
+    if (!own[0] || !form) return;
+    const here = new URL(url, location.href), q = here.searchParams, chosen = {};
+    q.forEach((value, k) => {
+      const key = k === TYPE && own.includes('type') ? 'type' : k.startsWith(OPTION) && own.includes('option') ? 'option:' + k.slice(OPTION.length).toLowerCase() : null;
+      if (key) (chosen[key] = chosen[key] || []).push(value);
+    });
+    const cents = (k) => (q.get(k) ? Math.round(Number(q.get(k)) * 100) : null);
+    const limits = { stock: q.getAll('filter.v.availability'), min: cents('filter.v.price.gte'), max: cents('filter.v.price.lte') };
+    const items = await readIndex(here), leave = body.dataset.leaveOut.split(',').map((x) => 'option:' + x.trim());
+    const groups = core.filterGroups(items, chosen, limits).filter((g) => own.includes(g.key === 'type' ? 'type' : 'option') && !leave.includes(g.key));
+    const param = (key) => (key === 'type' ? TYPE : OPTION + key.slice(7));
+    const paint = Object.assign({}, ...items.map((i) => i.s));
+    const isSwatch = (g) => g.key !== 'type' && items.some((i) => i.o.some((o) => 'option:' + o.toLowerCase() === g.key) && g.values.every((v) => v.value in paint));
+    const row = (g, v, label, dot) => `<label class="ckr${!v.count && !v.on ? ' off' : ''}"><input type="checkbox" name="${esc(param(g.key))}" value="${esc(v.value)}"${v.on ? ' checked' : ''}${!v.count && !v.on ? ' disabled' : ''}>${dot ? `<i class="dot" style="--a: ${esc(paint[v.value] || '#ddd')}"></i>` : ''}<span>${esc(label)}</span><span class="n">${v.count}</span></label>`;
+    const box = (id, name, rows, shown) => { const d = document.createElement('details'); d.dataset.group = id; d.dataset.added = ''; d.open = shown; d.innerHTML = `<summary>${esc(name)}</summary><div class="fl">${rows}</div>`; return d; };
+    const plain = groups.filter((g) => !g.yesNo), yes = groups.filter((g) => g.yesNo);
+    const first = [], last = [];
+    plain.forEach((g) => {
+      const swatch = isSwatch(g), main = swatch || g.key === 'option:size' || g.key === 'type', on = g.values.some((v) => v.on);
+      (main ? first : last).push([swatch ? 0 : g.key === 'type' ? 2 : 1, box(param(g.key), g.key === 'type' ? text.productType : g.name, g.values.map((v) => row(g, v, v.value, swatch)).join(''), swatch || g.key === 'option:size' || on)]);
+    });
+    form.prepend(...first.sort((a, b) => a[0] - b[0]).map((x) => x[1]));
+    form.append(...last.map((x) => x[1]));
+    const extras = yes.map((g) => [g, g.values.find((v) => /^yes$/i.test(v.value))]).filter((x) => x[1]);
+    if (extras.length) form.append(box('extras', text.extras, extras.map(([g, v]) => row(g, v, g.name)).join(''), extras.some((x) => x[1].on)));
+
+    const picks = Object.entries(chosen).flatMap(([key, values]) => values.map((value) => ({ key, value })));
+    if (!picks.length) return;
+    $$('input[name="filter.v.availability"]', form).forEach((i) => { const n = core.filterItems(items, chosen, { ...limits, stock: [i.value] }).length; $('.n', i.closest('label')).textContent = n; i.disabled = !n && !i.checked; i.closest('label').classList.toggle('off', i.disabled); });
+
+    /* Redraw the products, counts, chosen filters and page numbers. */
+    const found = core.filterItems(items, chosen, limits), total = found.length, size = Number(body.dataset.perPage), pages = Math.max(1, Math.ceil(total / size));
+    const page = Math.min(pages, Math.max(1, parseInt(q.get('page'), 10) || 1)), from = (page - 1) * size, show = found.slice(from, from + size);
+    const link = (change) => { const u = new URL(here); u.searchParams.delete('section_id'); u.searchParams.delete('page'); change(u.searchParams); return u.pathname + u.search; };
+    const without = (k, value) => link((p) => { const keep = p.getAll(k).filter((x) => x !== value); p.delete(k); keep.forEach((x) => p.append(k, x)); });
+    const clear = link((p) => [...p.keys()].forEach((k) => { if (k.startsWith('filter.')) p.delete(k); }));
+    const styles = total === 1 ? text.stylesOne : fill(text.stylesMany, { n: total });
+    $('.tbar .cnt', body).textContent = styles;
+    $('.sf .btn', body).textContent = total === 1 ? text.showOne : fill(text.showMany, { n: total });
+    if (!$('.sf .lk', body)) $('.sf', body).insertAdjacentHTML('beforeend', `<a class="lk" href="${esc(clear)}" data-list-link>${esc(text.clearAll)}</a>`);
+    const main = $('.main1', body);
+    $$('[data-tiles], .pgs, .vw, .none', main).forEach((x) => x.remove());
+    let acts = $('.acts', main);
+    if (!acts) { $('.tbar', main).insertAdjacentHTML('afterend', `<div class="acts"><a class="lk" href="${esc(clear)}" data-list-link>${esc(text.clearAll)}</a></div>`); acts = $('.acts', main); }
+    const mine = link(() => {}).split('?')[1] || '';
+    $$('.act', acts).forEach((a) => { const u = new URL(a.getAttribute('href'), location.href); new URLSearchParams(mine).forEach((v, k) => { if ((k === TYPE || k.startsWith(OPTION)) && !u.searchParams.getAll(k).includes(v)) u.searchParams.append(k, v); }); a.setAttribute('href', u.pathname + u.search); });
+    const nameOf = ({ key, value }) => { const g = groups.find((x) => x.key === key); return g && g.yesNo ? g.name : value; };
+    acts.insertAdjacentHTML('afterbegin', picks.map((x) => `<a class="act" href="${esc(without(param(x.key), x.value))}" data-list-link aria-label="${esc(fill(text.removeFilter, { name: nameOf(x) }))}">${esc(nameOf(x))} ${icon('close')}</a>`).join(''));
+    const opener = $('[data-filters-open]', body);
+    if (opener) opener.textContent = `${text.filters} (${$$('.act', acts).length})`;
+    if (!total) { main.insertAdjacentHTML('beforeend', `<p class="none">${esc(text.noneFound)} <a class="lk" href="${esc(clear)}" data-list-link>${esc(text.clearFilters)}</a></p>`); return; }
+    const cards = (await Promise.all(show.map((x) => piece(x.item.h, 'card', x.item.o.length ? x.variant.i : null).then((c) => c && [c, x])))).filter(Boolean);
+    const tiles = document.createElement('div');
+    tiles.className = 'tiles';
+    tiles.dataset.tiles = '';
+    tiles.append(...cards.map(([c, x], n) => {
+      $('.pic', c).classList.replace('g1', 'g' + ((n % 4) + 1));
+      if (x.item.o.length) { const add = (v) => v.split('?')[0] + '?variant=' + x.variant.i; $$('a[href]', c).forEach((a) => a.setAttribute('href', add(a.getAttribute('href')))); $$('[data-quick-view]', c).forEach((b) => { b.dataset.quickView = add(b.dataset.quickView); }); }
+      return c;
+    }));
+    main.append(tiles);
+    if (pages > 1) {
+      const to = (n) => esc(link((p) => p.set('page', n)));
+      main.insertAdjacentHTML('beforeend', `<nav class="pgs" aria-label="${esc(text.pages)}">${page > 1 ? `<a class="pgb" href="${to(page - 1)}" data-page-link aria-label="${esc(text.previous)}">${icon('left')}</a>` : ''}${Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) < 2).map((n) => (n === page ? `<span class="pgb on" aria-current="page">${n}</span>` : `<a class="pgb" href="${to(n)}" data-page-link>${n}</a>`)).join('')}${page < pages ? `<a class="pgb" href="${to(page + 1)}" data-page-link aria-label="${esc(text.next)}">${icon('right')}</a>` : ''}</nav>`);
+    }
+    main.insertAdjacentHTML('beforeend', `<p class="vw">${esc(fill(text.viewing, { from: from + 1, to: from + show.length, total }))}</p>`);
+  }
+
   async function loadList(url, push) {
     const body = $('[data-list-body]', listing), turn = ++listTurn;
     const draw = body.classList.contains('draw'), side = $('.side', body), top = side ? side.scrollTop : 0;
-    const shut = $$('details[data-group]:not([open])', body).map((d) => d.dataset.group);
+    const folds = Object.fromEntries($$('details[data-group]', body).map((d) => [d.dataset.group, d.open]));
     const active = document.activeElement, focus = active && body.contains(active) && active.name ? [active.name, active.value, active.type] : null;
     body.classList.add('loading');
     const u = new URL(url, location.href);
     u.searchParams.set('section_id', listing.dataset.listing);
+    if (body.dataset.own) readIndex(url).catch(() => {});
     try {
       const fresh = $('[data-list-body]', parse(await (await fetch(u)).text()));
       if (turn !== listTurn) return;
       if (!fresh) throw new Error('no list');
+      await addVariantFilters(fresh, new URL(url, location.href)).catch(() => {});
+      if (turn !== listTurn) return;
       fresh.classList.toggle('draw', draw);
-      shut.forEach((g) => { const d = $(`details[data-group="${g}"]`, fresh); if (d) d.open = false; });
+      $$('details[data-group]', fresh).forEach((d) => { if (d.dataset.group in folds) d.open = folds[d.dataset.group]; });
       body.replaceWith(fresh);
       if (side) $('.side', fresh).scrollTop = top;
       if (focus) { const same = $$(`[name="${CSS.escape(focus[0])}"]`, fresh); (same.find((x) => focus[2] !== 'checkbox' || x.value === focus[1]) || { focus() {} }).focus({ preventScroll: true }); }
@@ -624,6 +715,9 @@
     listing.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('.draw', listing)) $('[data-filters-close]', listing).click(); });
     window.addEventListener('popstate', () => loadList(location.href, false));
     paintView();
+    const body = $('[data-list-body]', listing), chosen = body && body.dataset.own && /[?&]filter\.(v\.option|p\.product_type)/.test(location.search);
+    if (chosen) body.classList.add('loading');
+    if (body) addVariantFilters(body, location.href).catch(() => {}).then(() => { body.classList.remove('loading'); paintView(); paintLists(); paintSteppers(); });
   }
 
   /* ---------- All collections ---------- */

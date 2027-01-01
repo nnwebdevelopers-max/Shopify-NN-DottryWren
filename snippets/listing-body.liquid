@@ -1,5 +1,5 @@
 {%- comment -%} The part of the product list that is swapped when a filter changes. {%- endcomment -%}
-<div class="clay{% unless has_filters %} off{% endunless %}" data-list-body>
+<div class="clay{% unless has_filters %} off{% endunless %}"{% if has_filters and own != blank %} data-own="{{ own }}" data-per-page="{{ per_page }}" data-leave-out="{{ hide_options | downcase | escape }}"{% endif %} data-list-body>
   {%- if has_filters -%}
     <aside class="side" aria-label="{{ 'collection.filters' | t }}">
       <div class="sh"><h2>{{ 'collection.filters' | t }}</h2><button type="button" class="rx" data-filters-close aria-label="{{ 'collection.close_filters' | t }}">{% render 'icon', name: 'close', size: 18 %}</button></div>

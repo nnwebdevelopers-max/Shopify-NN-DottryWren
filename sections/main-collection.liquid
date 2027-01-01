@@ -14,7 +14,7 @@
   <nav class="pad pills" aria-label="{{ 'collection.popular' | t }}">{%- for link in section.settings.links.links -%}<a href="{{ link.url }}" class="chip">{{ link.title }}</a>{%- endfor -%}</nav>
 {%- endif -%}
 <section class="pad" style="padding-top: {% if section.settings.links.links.size > 0 %}0{% else %}30px{% endif %}; padding-bottom: clamp(56px, 6vw, 88px)" data-listing="{{ section.id }}">
-  {% render 'listing', results: collection, per_page: section.settings.per_page, base_url: collection.url, sort_by: collection.sort_by, default_sort: collection.default_sort_by, show_filters: section.settings.show_filters %}
+  {% render 'listing', results: collection, per_page: section.settings.per_page, base_url: collection.url, sort_by: collection.sort_by, default_sort: collection.default_sort_by, show_filters: section.settings.show_filters, variant_filters: section.settings.variant_filters, hide_options: section.settings.hide_options %}
 </section>
 {% schema %}
 {
@@ -34,7 +34,20 @@
       "id": "show_filters",
       "label": "Show filters",
       "default": true,
-      "info": "Choose which filters appear in the Search & Discovery app"
+      "info": "The Search & Discovery app can add more"
+    },
+    {
+      "type": "checkbox",
+      "id": "variant_filters",
+      "label": "Show color, size and other variant filters",
+      "default": true,
+      "info": "Used when the Search & Discovery app has not set up its own"
+    },
+    {
+      "type": "text",
+      "id": "hide_options",
+      "label": "Options to leave out",
+      "info": "For example: Strap length, Closure"
     },
     {
       "type": "checkbox",

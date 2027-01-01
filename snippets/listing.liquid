@@ -1,6 +1,7 @@
 {%- comment -%}
   Filters, sorting and a page of products. Shared by collections and search.
-  results: collection or search, per_page, base_url, sort_by, default_sort, show_filters
+  results: collection or search, per_page, base_url, sort_by, default_sort, show_filters,
+  variant_filters: offer variant filters when Shopify does not, hide_options: option names to leave out
 {%- endcomment -%}
 {%- liquid
   assign active = 0
@@ -17,10 +18,23 @@
   else
     assign total = results.products_count
   endif
+  assign own = ''
+  if variant_filters
+    assign own = 'option type'
+    for filter in results.filters
+      assign param = filter.param_name | append: ''
+      if param contains 'filter.v.option'
+        assign own = own | remove: 'option'
+      elsif param contains 'product_type'
+        assign own = own | remove: 'type'
+      endif
+    endfor
+    assign own = own | strip
+  endif
   assign has_filters = false
   if show_filters and results.filters.size > 0
     assign has_filters = true
   endif
 -%}
-{%- if results.performed -%}{%- paginate search.results by per_page -%}{% render 'listing-body', items: search.results, paginate: paginate, results: results, total: total, active: active, has_filters: has_filters, base_url: base_url, sort_by: sort_by, default_sort: default_sort, per_page: per_page %}{%- endpaginate -%}
-{%- else -%}{%- paginate collection.products by per_page -%}{% render 'listing-body', items: collection.products, paginate: paginate, results: results, total: total, active: active, has_filters: has_filters, base_url: base_url, sort_by: sort_by, default_sort: default_sort, per_page: per_page %}{%- endpaginate -%}{%- endif -%}
+{%- if results.performed -%}{%- paginate search.results by per_page -%}{% render 'listing-body', items: search.results, paginate: paginate, results: results, total: total, active: active, has_filters: has_filters, base_url: base_url, sort_by: sort_by, default_sort: default_sort, per_page: per_page, own: own, hide_options: hide_options %}{%- endpaginate -%}
+{%- else -%}{%- paginate collection.products by per_page -%}{% render 'listing-body', items: collection.products, paginate: paginate, results: results, total: total, active: active, has_filters: has_filters, base_url: base_url, sort_by: sort_by, default_sort: default_sort, per_page: per_page, own: own, hide_options: hide_options %}{%- endpaginate -%}{%- endif -%}
