@@ -99,10 +99,22 @@
     $$('[data-count="cart"]').forEach((b) => { b.textContent = count || ''; });
     const keys = new Set(cart.items.map((i) => i.key));
     [...picked].forEach((k) => { if (!keys.has(k)) picked.delete(k); });
+    paintTools();
     paintPicked();
     paintSaved();
     paintSteppers();
     loadCartRelated();
+  }
+
+  /* Side cart: which small tool is open, and whether items are being selected. Both survive a redraw. */
+  function paintTools() {
+    const root = $('#cart-drawer');
+    if (!root) return;
+    const pick = $('[data-picking]', root);
+    if (!pick) root.classList.remove('picking');
+    const on = root.classList.contains('picking');
+    if (pick) { pick.textContent = on ? pick.dataset.on : pick.dataset.off; pick.setAttribute('aria-pressed', on); }
+    $$('[data-tool]', root).forEach((b) => { const shown = root.dataset.shownTool === b.dataset.tool; b.setAttribute('aria-expanded', shown); document.getElementById('tool-' + b.dataset.tool).hidden = !shown; });
   }
 
   function paintPicked() {
@@ -122,7 +134,7 @@
   }
 
   async function work(fn) {
-    cartRoots().forEach((r) => $$('.line, .cbar, .df, .sum', r).forEach((x) => x.classList.add('busy')));
+    cartRoots().forEach((r) => $$('[data-line], .cbar, .df, .sum', r).forEach((x) => x.classList.add('busy')));
     try { await fn(); } catch (e) { toast(e.message || text.error); }
     try { await refresh(); } catch (e) { toast(text.error); }
     $$('.busy').forEach((x) => x.classList.remove('busy'));
@@ -167,6 +179,16 @@
   const changeBy = (items, d) => work(() => send(data.update, { updates: Object.fromEntries(items.map((i) => [i.key, Math.max(1, i.quantity + d)])) }));
 
   document.addEventListener('click', (e) => {
+    const pick = e.target.closest('[data-picking]'), tool = e.target.closest('[data-tool]');
+    if (!pick && !tool) return;
+    const root = $('#cart-drawer');
+    if (pick) { root.classList.toggle('picking'); picked.clear(); paintPicked(); }
+    if (tool) root.dataset.shownTool = root.dataset.shownTool === tool.dataset.tool ? '' : tool.dataset.tool;
+    paintTools();
+    if (tool && root.dataset.shownTool) $('input, textarea', document.getElementById('tool-' + root.dataset.shownTool)).focus();
+  });
+
+  document.addEventListener('click', (e) => {
     const bulk = e.target.closest('[data-cart-do]');
     if (bulk) {
       const real = cart.items.filter((i) => !isWrap(i)), chosen = byKey([...picked]);
@@ -179,6 +201,7 @@
         wrap: () => { const on = !chosen.every(wrapped); return work(() => wrapItems(chosen, on)); },
         clear: () => removeItems(real, text.emptied),
       };
+      if (['delete', 'save'].includes(bulk.dataset.cartDo)) $('#cart-drawer')?.classList.remove('picking');
       actions[bulk.dataset.cartDo]();
       return;
     }
@@ -200,7 +223,7 @@
       work(async () => { await send(data.add, { items: moving.map(({ id, quantity, properties }) => ({ id, quantity, properties })).reverse() }); store.set('saved', all ? [] : list.filter((_, j) => j !== i)); toast(text.moved); });
       return;
     }
-    if (e.target.closest('[data-discount-go]')) { const box = e.target.closest('details'); applyDiscount($('[data-discount]', box).value.trim(), true); return; }
+    if (e.target.closest('[data-discount-go]')) { const box = e.target.closest('details, [data-discount-box]'); applyDiscount($('[data-discount]', box).value.trim(), true); return; }
     if (e.target.closest('[data-discount-clear]')) { applyDiscount('', false); return; }
     const link = e.target.closest('[data-cart-link]');
     if (link && data.cartType === 'drawer' && $('#cart-drawer') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open($('#cart-drawer')); }
@@ -208,7 +231,7 @@
 
   function applyDiscount(code, check) {
     return work(async () => { await send(data.update, { discount: code }); }).then(() => {
-      if (check && code && !(cart.discount_codes || []).some((d) => d.applicable)) $$('[data-discount-error]').forEach((p) => { p.hidden = false; p.closest('details').open = true; });
+      if (check && code && !(cart.discount_codes || []).some((d) => d.applicable)) $$('[data-discount-error]').forEach((p) => { p.hidden = false; const d = p.closest('details'); if (d) d.open = true; });
     });
   }
 
@@ -225,6 +248,8 @@
     const list = store.get('saved');
     $$('[data-saved]').forEach((box) => {
       box.hidden = !list.length;
+      const n = $('[data-saved-n]', box);
+      if (n) n.textContent = list.length;
       const rail = $('[data-saved-list]', box), small = rail.classList.contains('rail');
       rail.innerHTML = list.map((i, n) => `<article class="${small ? 'card' : ''}"><span class="pic g${(n % 4) + 1}">${i.image ? `<img src="${esc(i.image)}&width=400" alt="" loading="lazy">` : ''}</span><a class="cname" style="text-decoration:none" href="${esc(i.url)}">${esc(i.title)}</a><p>${esc([i.option, (i.properties || {}).Name].filter(Boolean).join(', '))}</p><p><strong>${money(i.price)}</strong></p><button type="button" class="btn ac" style="min-height:44px;padding:0 10px" data-saved-back="${n}">${esc(text.moveToCart)}</button><button type="button" class="lk" data-saved-drop="${n}">${esc(text.delete)}</button></article>`).join('');
     });
@@ -253,7 +278,7 @@
       buttons.forEach((b) => { b.classList.add('is-done'); setTimeout(() => b.classList.remove('is-done'), 1600); });
       const quick = $('#quick-view'), drawer = $('#cart-drawer');
       if (quick.open) quick.close();
-      if (data.cartType === 'drawer' && drawer) open(drawer); else toast(text.added, { link: true });
+      if (data.cartType === 'drawer' && drawer) { drawer.classList.remove('picking'); paintTools(); $('.sc', drawer).scrollTop = 0; open(drawer); } else toast(text.added, { link: true });
       return true;
     } finally {
       buttons.forEach((b) => { b.classList.remove('is-busy'); b.removeAttribute('aria-busy'); });

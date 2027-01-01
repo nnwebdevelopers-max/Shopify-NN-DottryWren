@@ -1,21 +1,97 @@
+{%- liquid
+  assign wrap_variant = settings.gift_wrap.selected_or_first_available_variant
+  assign wrap_sum = 0
+  assign wrap_count = 0
+  assign rows = 0
+  assign pieces = 0
+  assign wrapped_all = true
+  for item in cart.items
+    if item.variant_id == wrap_variant.id
+      assign wrap_sum = wrap_sum | plus: item.final_line_price
+      assign wrap_count = wrap_count | plus: item.quantity
+    else
+      assign rows = rows | plus: 1
+      assign pieces = pieces | plus: item.quantity
+      if item.properties['Gift wrap'] == blank
+        assign wrapped_all = false
+      endif
+    endif
+  endfor
+  assign goods = cart.items_subtotal_price | minus: wrap_sum
+-%}
 <dialog class="drw" id="cart-drawer" aria-label="{{ 'cart.title' | t }}" data-cart-section="{{ section.id }}">
   <div class="in" data-cart-body>
-    <div class="dh"><h2>{{ 'cart.title' | t }}</h2><button type="button" class="rx" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 18 %}</button></div>
+    <div class="dh">
+      <h2>{{ 'cart.title' | t }}{% if pieces > 0 %} <span class="dn">{{ pieces }}</span>{% endif %}</h2>
+      {%- if rows > 1 -%}<button type="button" class="lk dpick" data-picking data-on="{{ 'cart.select_done' | t }}" data-off="{{ 'cart.select_items' | t }}" aria-pressed="false">{{ 'cart.select_items' | t }}</button>{%- endif -%}
+      <button type="button" class="rx" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 18 %}</button>
+    </div>
+    {% render 'cart-progress' %}
     <div class="sc">
       <div data-toast-at></div>
       {%- if cart.item_count == 0 -%}
         <div class="emp cart-empty"><p>{{ 'cart.empty' | t }}</p><a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.start' | t }}</a></div>
       {%- else -%}
-        {% render 'cart-progress' %}
-        {% render 'cart-lines' %}
-        <div class="dx">{% render 'cart-totals', id: 'drawer', part: 'extras' %}</div>
+        <ul class="dls">
+          {%- for item in cart.items -%}
+            {%- if item.variant_id == wrap_variant.id -%}{%- continue -%}{%- endif -%}
+            {%- assign tone = forloop.index0 | modulo: 4 | plus: 1 -%}
+            <li class="dl" data-line="{{ item.key }}" data-sum="{{ item.final_line_price }}" data-qty-now="{{ item.quantity }}"{% if item.properties['Gift wrap'] != blank %} data-wrapped{% endif %}>
+              <div class="dp">
+                <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% render 'product-pic', product: item.product, image: item.image, tone: tone, text: item.properties['Name'], color: item.variant.options[0], sizes: '104px', loading: 'lazy' %}</a>
+                <label class="tk"><input type="checkbox" data-select aria-label="{{ 'cart.select' | t: title: item.product.title }}"></label>
+              </div>
+              <div class="di">
+                <a class="cname" href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="pp">{%- for option in item.options_with_values -%}{%- assign said = option.value | downcase -%}{%- if said == 'no' -%}{%- continue -%}{%- endif -%}{% unless forloop.first %}, {% endunless %}{% if said == 'yes' %}{{ option.name }}{% else %}{{ option.value }}{% endif %}{%- endfor -%}</p>{%- endunless -%}
+                {%- if item.properties['Name'] != blank -%}<p class="pp">“{{ item.properties['Name'] }}”{% if item.properties['Lettering'] != blank %}, {{ item.properties['Lettering'] }}{% endif %}</p>{%- endif -%}
+                {%- for p in item.properties -%}{%- assign hidden = p.first | slice: 0, 1 -%}{%- unless p.last == blank or hidden == '_' or p.first == 'Gift wrap' or p.first == 'Name' or p.first == 'Lettering' -%}<p class="pp">{{ p.first }}: {{ p.last }}</p>{%- endunless -%}{%- endfor -%}
+                {%- if item.properties['Gift wrap'] != blank -%}<p class="wr">{% render 'icon', name: 'gift', size: 16 %}{{ 'cart.wrapped' | t }}</p>{%- endif -%}
+                {%- for d in item.line_level_discount_allocations -%}<p class="tagl">{{ d.discount_application.title }} −{{ d.amount | money }}</p>{%- endfor -%}
+              </div>
+              <button type="button" class="dx1" data-line-do="delete" aria-label="{{ 'cart.delete_named' | t: title: item.product.title }}">{% render 'icon', name: 'trash', size: 20 %}</button>
+              <div class="dr">
+                <span class="qty"><button type="button" data-line-do="less" aria-label="{{ 'cart.fewer' | t }}">−</button><span>{{ item.quantity }}</span><button type="button" data-line-do="more" aria-label="{{ 'cart.more' | t }}">+</button></span>
+                <span class="da">{% if item.quantity > 1 %}<small>{{ item.final_price | money }} {{ 'cart.each' | t }}</small>{% endif %}<strong>{{ item.final_line_price | money }}</strong></span>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
       {%- endif -%}
-      <div data-saved hidden><h3>{{ 'cart.saved' | t }}</h3><div class="rail" data-saved-list></div></div>
+      <details class="dsv" data-saved hidden><summary>{{ 'cart.saved' | t }} <span class="dn" data-saved-n></span></summary><div class="rail" data-saved-list></div></details>
       {%- if section.settings.show_related -%}
-        <div data-cart-related="{{ cart.items.first.product_id }}" hidden><h3>{{ section.settings.heading }}</h3><div class="rail" data-related-list></div></div>
+        <div class="drel" data-cart-related="{{ cart.items.first.product_id }}" hidden><h3>{{ section.settings.heading }}</h3><div class="rail" data-related-list></div></div>
       {%- endif -%}
     </div>
-    {%- if cart.item_count > 0 -%}<div class="df">{% render 'cart-totals', id: 'drawer', part: 'sums' %}<a class="lk" style="justify-self: center; min-height: 34px" href="{{ routes.cart_url }}">{{ 'cart.view_full' | t }}</a></div>{%- endif -%}
+    {%- if rows > 0 -%}
+      <div class="cbar dbulk" role="group" aria-label="{{ 'cart.actions' | t }}">
+        <label class="ck"><input type="checkbox" data-select-all> <strong aria-live="polite" data-select-label>{{ 'cart.select_all' | t }}</strong> <span data-select-sum></span></label>
+        <div class="cb2">
+          <button type="button" class="cba del" data-cart-do="delete" disabled>{% render 'icon', name: 'trash', size: 20 %}{{ 'cart.delete' | t }}</button>
+          <button type="button" class="cba" data-cart-do="save" disabled>{% render 'icon', name: 'save', size: 20 %}{{ 'cart.save_for_later' | t }}</button>
+          {%- if wrap_variant -%}<button type="button" class="cba" data-cart-do="wrap" disabled>{% render 'icon', name: 'gift', size: 20 %}<span data-wrap-label>{{ 'cart.wrap' | t }}</span></button>{%- endif -%}
+        </div>
+      </div>
+      <div class="df">
+        <div class="dts">
+          {%- if settings.show_note -%}<button type="button" data-tool="note" aria-expanded="false" aria-controls="tool-note">{% render 'icon', name: 'pencil', size: 18 %}{{ 'cart.tool_note' | t }}{% if cart.note != blank %}<i class="dotn"></i>{% endif %}</button>{%- endif -%}
+          {%- if settings.show_discount -%}<button type="button" data-tool="discount" aria-expanded="false" aria-controls="tool-discount">{% render 'icon', name: 'plus', size: 18 %}{{ 'cart.tool_discount' | t }}{% if cart.cart_level_discount_applications.size > 0 %}<i class="dotn"></i>{% endif %}</button>{%- endif -%}
+          {%- if wrap_variant -%}<button type="button" data-tool="wrap" aria-expanded="false" aria-controls="tool-wrap">{% render 'icon', name: 'gift', size: 18 %}{{ 'cart.wrap' | t }}{% if wrap_count > 0 %}<i class="dotn"></i>{% endif %}</button>{%- endif -%}
+        </div>
+        {%- if settings.show_note -%}<div class="dtp" id="tool-note" hidden><textarea class="fld" rows="2" name="note" form="cart-drawer-form" aria-label="{{ 'cart.note' | t }}" placeholder="{{ 'cart.note' | t }}" data-note>{{ cart.note }}</textarea></div>{%- endif -%}
+        {%- if settings.show_discount -%}<div class="dtp" id="tool-discount" data-discount-box hidden><div class="disc"><input class="fld" type="text" aria-label="{{ 'cart.discount_label' | t }}" placeholder="{{ 'cart.discount_label' | t }}" data-discount><button type="button" class="btn" data-discount-go>{{ 'cart.apply' | t }}</button></div><p class="warn" data-discount-error hidden>{{ 'cart.discount_error' | t }}</p></div>{%- endif -%}
+        {%- if wrap_variant -%}<div class="dtp" id="tool-wrap" hidden><label class="ck"><input type="checkbox" data-wrap-all{% if wrapped_all %} checked{% endif %}> {{ 'cart.wrap_all' | t }}, {{ wrap_variant.price | money }} {{ 'cart.an_item' | t }}</label></div>{%- endif -%}
+        {%- if wrap_count > 0 or cart.cart_level_discount_applications.size > 0 -%}
+          <div class="dss">
+            <p class="sr"><span>{{ 'cart.items' | t }}</span><span>{{ goods | money }}</span></p>
+            {%- if wrap_count > 0 -%}<p class="sr"><span>{{ 'cart.wrap_line' | t: count: wrap_count }}</span><span>{{ wrap_sum | money }}</span></p>{%- endif -%}
+            {%- for d in cart.cart_level_discount_applications -%}<p class="sr"><span class="tagl">{{ d.title }}<button type="button" data-discount-clear aria-label="{{ 'cart.discount_remove' | t }}">{% render 'icon', name: 'close', size: 14 %}</button></span><span>−{{ d.total_allocated_amount | money }}</span></p>{%- endfor -%}
+          </div>
+        {%- endif -%}
+        <p class="tot"><span>{{ 'cart.subtotal' | t }} <small>{% if cart.taxes_included %}{{ 'cart.before_shipping' | t }}{% else %}{{ 'cart.before_all' | t }}{% endif %}</small></span><strong>{{ cart.total_price | money }}</strong></p>
+        <form class="dgo" action="{{ routes.cart_url }}" method="post" id="cart-drawer-form"><a class="btn dv" href="{{ routes.cart_url }}">{{ 'cart.view_short' | t }}</a><button type="submit" name="checkout" class="btn bp">{{ 'cart.checkout' | t }}</button></form>
+      </div>
+    {%- endif -%}
   </div>
 </dialog>
 {% schema %}
@@ -26,7 +102,8 @@
       "type": "checkbox",
       "id": "show_related",
       "label": "Show related products",
-      "default": true
+      "default": true,
+      "info": "Shown below the items"
     },
     {
       "type": "text",

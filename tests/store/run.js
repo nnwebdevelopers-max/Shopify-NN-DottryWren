@@ -59,22 +59,46 @@ async function layout(names, n) {
   await end();
 }
 
-async function shopping(n) {
+async function shopping(n, part) {
   const { b, end } = await browser(n);
   const p = await b.newPage();
   await p.setViewport({ width: 1280, height: 900 });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const until = (fn, ...a) => p.waitForFunction(fn, { timeout: 12000 }, ...a).then(() => true, () => false);
+  const until = (fn, ...a) => p.waitForFunction(fn, { timeout: 8000 }, ...a).then(() => true, () => false);
   const go = (u) => p.goto(BASE + u, { waitUntil: 'load', timeout: 40000 });
   const click = (s) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) throw new Error('not found: ' + q); e.click(); }, s);
   const count = () => p.evaluate(() => fetch('/cart.js').then((r) => r.json()).then((c) => c.items.reduce((t, i) => t + (i.handle === 'gift-wrap' ? 0 : i.quantity), 0)));
-  const step = async (name, fn) => { try { const r = await fn(); note(name, r !== false, r === false ? 'did not happen' : ''); } catch (e) { note(name, false, e.message.split('\n')[0]); } };
+  const step = async (name, fn) => { const from = Date.now(); try { const r = await fn(); note(name, r !== false, r === false ? 'did not happen' : ''); } catch (e) { note(name, false, e.message.split('\n')[0]); } if (process.env.VERBOSE) console.log(results[results.length - 1].ok ? 'ok  ' : 'FAIL', ((Date.now() - from) / 1000).toFixed(1) + 's', name, results[results.length - 1].more); };
 
+  if (part === 'cart') {
   await go('/products/harbor-tote');
   await step('typing a name shows it on the picture', async () => { await p.type('[data-name]', 'Maya'); return p.$eval('.sl.on [data-name-art] text', (t) => t.textContent === 'Maya'); });
   await step('sliding the gallery picks that color', async () => { const now = () => p.$eval('[data-option-now]', (x) => x.textContent); const a = await now(); await click('.ctl [data-pic="1"]'); await wait(200); return (await now()) !== a; });
   await step('add to cart opens the side cart', async () => { await click('.mainbuy [data-add]'); return until(() => document.querySelector('#cart-drawer').open && document.querySelector('#cart-drawer [data-line]')); });
-  await step('the name is saved with the item', () => p.$eval('#cart-drawer .line', (l) => l.innerText.includes('Maya')));
+  await step('the name is saved with the item', () => p.$eval('#cart-drawer [data-line]', (l) => l.innerText.includes('Maya')));
+  await step('side cart gives most of its height to the items', () => p.evaluate(() => { const d = document.querySelector('#cart-drawer'); return d.querySelector('.sc').clientHeight / d.clientHeight > 0.6; }));
+  await step('an open side cart tool stays open when the cart is clicked', () => p.evaluate(() => { const d = document.querySelector('#cart-drawer'), t = d.querySelector('button[data-tool="discount"]'), box = d.querySelector('#tool-discount'); t.click(); const shown = !box.hidden; d.querySelector('.di').click(); const kept = !box.hidden && d.open; t.click(); return shown && kept && box.hidden; }));
+  await step('selecting in the side cart can delete several items', async () => {
+    const D = '#cart-drawer ';
+    await p.evaluate(async () => { const h = await (await fetch('/products/note-card-set.js')).json(), t = await (await fetch('/products/stripe-tea-towel.js')).json(); await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: h.variants[0].id, quantity: 1 }, { id: t.variants[0].id, quantity: 1 }] }) }); });
+    await go('/products/harbor-tote');
+    const before = await count();
+    await click('[data-cart-link]'); await click(D + '[data-picking]');
+    await p.evaluate(() => [...document.querySelectorAll('#cart-drawer [data-select]')].slice(0, 2).forEach((x) => x.click()));
+    const ready = await p.$eval(D + '[data-cart-do="delete"]', (b) => b.offsetHeight > 0 && !b.disabled);
+    await click(D + '[data-cart-do="delete"]');
+    await until(() => !document.querySelector('.busy') && document.querySelectorAll('#cart-drawer [data-line]').length === 1);
+    const tidy = await p.evaluate(() => { const d = document.querySelector('#cart-drawer'); return d.open && !d.classList.contains('picking'); });
+    return ready && tidy && (await count()) === before - 2;
+  });
+  await go('/cart');
+  const P = '[data-cart-page] ';
+  await step('select all and raise quantity', async () => { const a = await count(); await click(P + '[data-select-all]'); await click(P + '[data-cart-do="more"]'); await wait(300); await until(() => !document.querySelector('.busy')); return (await count()) > a; });
+  await step('gift wrap adds its price', async () => { await click(P + '[data-cart-do="wrap"]'); return until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] .wr')); });
+  await step('unwrap removes its price', async () => { await click(P + '[data-wrap-all]'); return until(() => !document.querySelector('.busy') && !document.querySelector('[data-cart-page] .wr')); });
+  await step('save for later and move back', async () => { const a = await count(); await click(P + '[data-line-do="save"]'); if (!(await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] [data-saved-back]')))) return false; const less = (await count()) < a; await click(P + '[data-saved-back]'); await until(() => !document.querySelector('.busy') && !document.querySelector('[data-cart-page] [data-saved-back]') && document.querySelector('[data-cart-page] [data-line]')); return less && (await count()) === a; });
+  await step('delete all, then undo', async () => { const a = await count(); await click(P + '[data-cart-do="clear"]'); await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] .cart-empty')); const none = (await count()) === 0; await click('.toast .un'); await wait(300); await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] [data-line]')); return none && (await count()) === a; });
+  } else {
   await go('/collections/all');
   await step('quick view adds a product with options', async () => { await click('[data-quick-view]'); if (!(await until(() => document.querySelector('#quick-view').open && document.querySelector('#quick-view form')))) return false; const before = await count(); await click('#quick-view [data-add]'); await until(() => document.querySelector('#cart-drawer').open); return (await count()) > before; });
   await step('category list view', async () => { await p.evaluate(() => document.querySelector('#cart-drawer').close()); await click('[data-view="list"]'); const ok = await p.$eval('[data-tiles]', (t) => t.classList.contains('lst')); await click('[data-view="grid"]'); return ok; });
@@ -84,15 +108,10 @@ async function shopping(n) {
   await step('wishlist saves a product', async () => { await click('.tiles [data-wish]'); await go('/pages/wishlist'); return until(() => document.querySelectorAll('[data-wish-list] > *').length === 1); });
   await step('compare page shows both', async () => { await go('/pages/compare'); return until(() => document.querySelectorAll('.cmpc').length === 2); });
   await go('/cart');
-  const P = '[data-cart-page] ';
-  await step('select all and raise quantity', async () => { const a = await count(); await click(P + '[data-select-all]'); await click(P + '[data-cart-do="more"]'); await wait(300); await until(() => !document.querySelector('.busy')); return (await count()) > a; });
-  await step('gift wrap adds its price', async () => { await click(P + '[data-cart-do="wrap"]'); return until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] .wr')); });
-  await step('unwrap removes its price', async () => { await click(P + '[data-wrap-all]'); return until(() => !document.querySelector('.busy') && !document.querySelector('[data-cart-page] .wr')); });
-  await step('save for later and move back', async () => { const a = await count(); await click(P + '[data-line-do="save"]'); if (!(await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] [data-saved-back]')))) return false; const less = (await count()) < a; await click(P + '[data-saved-back]'); await wait(300); await until(() => !document.querySelector('.busy')); return less && (await count()) === a; });
-  await step('delete all, then undo', async () => { const a = await count(); await click(P + '[data-cart-do="clear"]'); await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] .cart-empty')); const none = (await count()) === 0; await click('.toast .un'); await wait(300); await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] [data-line]')); return none && (await count()) === a; });
   await step('search suggests products', async () => { await p.type('header [name=q]', 'mug'); return until(() => document.querySelector('header [data-search-results] a .pic')); });
   await step('find a collection', async () => { await go('/collections'); await p.type('[data-find]', 'cap'); return p.evaluate(() => { const n = [...document.querySelectorAll('[data-patch]')].filter((x) => !x.hidden).length; return n > 0 && n < 6; }); });
   await step('color scheme changes and is kept', async () => { await click('[data-scheme-pick="s-scheme-3"]'); await go('/'); return p.evaluate(() => document.body.classList.contains('s-scheme-3')); });
+  }
   await p.evaluate(() => fetch('/cart/clear.js', { method: 'POST' }));
   await end();
 }
@@ -101,7 +120,7 @@ async function shopping(n) {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const names = Object.keys(PAGES).filter((x) => !only || only.includes(x));
   const jobs = [0, 1, 2].map((i) => layout(names.filter((_, k) => k % 3 === i), i));
-  if (!only || only.includes('shopping')) jobs.push(shopping(3));
+  if (!only || only.includes('shopping')) jobs.push(shopping(3, 'cart'), shopping(4, 'lists'));
   await Promise.all(jobs.map((j) => j.catch((e) => note('run', false, e.message))));
   const bad = results.filter((r) => !r.ok);
   bad.forEach((r) => console.log('FAIL', r.name, '-', r.more));

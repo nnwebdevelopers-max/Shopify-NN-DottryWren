@@ -1,4 +1,4 @@
-{%- comment -%} Gift wrap, note, discount and totals. id: makes field names unique, part: "extras", "sums" or empty for both {%- endcomment -%}
+{%- comment -%} Gift wrap, note, discount and totals. id: makes field names unique {%- endcomment -%}
 {%- liquid
   assign wrap_variant = settings.gift_wrap.selected_or_first_available_variant
   assign wrap_sum = 0
@@ -14,7 +14,6 @@
   endfor
   assign goods = cart.items_subtotal_price | minus: wrap_sum
 -%}
-{%- unless part == 'sums' -%}
 {%- if wrap_variant -%}<label class="ck"><input type="checkbox" data-wrap-all{% if wrapped_all %} checked{% endif %}> {{ 'cart.wrap_all' | t }}, {{ wrap_variant.price | money }} {{ 'cart.an_item' | t }}</label>{%- endif -%}
 <div class="addl">
   {%- if settings.show_note -%}<details{% if cart.note != blank or id == 'page' %} open{% endif %}><summary>{{ 'cart.note' | t }}</summary><textarea class="fld" rows="2" name="note" form="cart-{{ id }}" aria-label="{{ 'cart.note' | t }}" data-note>{{ cart.note }}</textarea></details>{%- endif -%}
@@ -22,8 +21,6 @@
     <details{% if cart.cart_level_discount_applications.size > 0 %} open{% endif %}><summary>{{ 'cart.discount' | t }}</summary><div class="disc"><input class="fld" type="text" aria-label="{{ 'cart.discount_label' | t }}" data-discount><button type="button" class="btn" data-discount-go>{{ 'cart.apply' | t }}</button></div><p class="warn" data-discount-error hidden>{{ 'cart.discount_error' | t }}</p></details>
   {%- endif -%}
 </div>
-{%- endunless -%}
-{%- unless part == 'extras' -%}
 <div>
   <p class="sr"><span>{{ 'cart.items' | t }}</span><span>{{ goods | money }}</span></p>
   {%- if wrap_count > 0 -%}<p class="sr"><span>{{ 'cart.wrap_line' | t: count: wrap_count }}</span><span>{{ wrap_sum | money }}</span></p>{%- endif -%}
@@ -32,4 +29,3 @@
 <p class="tot"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></p>
 <p style="font-size: 15px">{% if cart.taxes_included %}{{ 'cart.tax_included' | t }}{% else %}{{ 'cart.tax_note' | t }}{% endif %}</p>
 <form action="{{ routes.cart_url }}" method="post" id="cart-{{ id }}" style="display: grid"><button type="submit" name="checkout" class="btn bp" style="flex: none">{{ 'cart.checkout' | t }}</button></form>
-{%- endunless -%}
