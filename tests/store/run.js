@@ -38,6 +38,7 @@ async function layout(names, n) {
         document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; });
         await Promise.race([Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; }))), new Promise((r) => setTimeout(r, 4000))]);
         const out = [], W = document.documentElement.clientWidth;
+        document.querySelectorAll('dialog:not([open])').forEach((d) => { if (d.getBoundingClientRect().height) out.push(`closed pop-up is showing: ${d.className}`); });
         if (document.documentElement.scrollWidth > W + 1) {
           const el = [...document.querySelectorAll('main *, header *, footer *')].filter((e) => e.getBoundingClientRect().right > W + 1 && !e.closest('.rail, .quilt, .stg, .cmpw, .cgr, .heads, .thx, dialog, .pills')).slice(0, 3).map((e) => e.nodeName + '.' + e.className);
           out.push(`wider than the screen: ${document.documentElement.scrollWidth} ${el}`);
@@ -74,6 +75,7 @@ async function shopping(n, part) {
   await go('/products/harbor-tote');
   await step('typing a name shows it on the picture', async () => { await p.type('[data-name]', 'Maya'); return p.$eval('.sl.on [data-name-art] text', (t) => t.textContent === 'Maya'); });
   await step('sliding the gallery picks that color', async () => { const now = () => p.$eval('[data-option-now]', (x) => x.textContent); const a = await now(); await click('.ctl [data-pic="1"]'); await wait(200); return (await now()) !== a; });
+  await step('view larger fills the screen, then hides again', async () => { await click('[data-zoom]'); await wait(400); const big = await p.evaluate(() => { const d = document.querySelector('[data-lightbox]'), r = d.getBoundingClientRect(), i = d.querySelector('.lbp').getBoundingClientRect(); return r.height >= innerHeight - 1 && i.width > Math.min(innerWidth, innerHeight) * 0.5; }); await p.keyboard.press('Escape'); await wait(300); return big && p.evaluate(() => document.querySelector('[data-lightbox]').getBoundingClientRect().height === 0); });
   await step('add to cart opens the side cart', async () => { await click('.mainbuy [data-add]'); return until(() => document.querySelector('#cart-drawer').open && document.querySelector('#cart-drawer [data-line]')); });
   await step('the name is saved with the item', () => p.$eval('#cart-drawer [data-line]', (l) => l.innerText.includes('Maya')));
   await step('side cart gives most of its height to the items', () => p.evaluate(() => { const d = document.querySelector('#cart-drawer'); return d.querySelector('.sc').clientHeight / d.clientHeight > 0.6; }));
