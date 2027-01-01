@@ -1,0 +1,19 @@
+{%- if product -%}
+  {%- assign current = product.selected_or_first_available_variant -%}
+  {%- assign spot = product.metafields.custom.name_spot.value | default: product.metafields.custom.name_spot -%}
+  <div class="qvd" data-product data-url="{{ product.url }}" data-quick-product>
+    <button type="button" class="rx qvx" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 18 %}</button>
+    <span class="pic g1" data-quick-pic>{{ current.featured_image | default: product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', sizes: '440px', alt: product.title }}{% render 'name-overlay', product: product, color: current.options[0], live: true %}</span>
+    {%- form 'product', product, id: 'quick-form', novalidate: 'novalidate', data-product-form: '' -%}
+      <div class="opts">
+        <input type="hidden" name="id" value="{{ current.id }}">
+        <div><h2>{{ product.title }}</h2><p class="sku" style="margin-top: 6px" data-sku>{{ current.sku }}</p><p class="big-pr" data-price>{% render 'price', product: product, variant: current %}</p><p class="stk{% unless current.available %} no{% endunless %}" style="margin-top: 4px" data-stock data-low="10">{% if current.available %}{{ 'product.in_stock' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</p></div>
+        {% render 'option-picker', product: product, form_id: 'quick' %}
+        {%- if spot != blank -%}{% render 'personalize', form_id: 'quick' %}{%- endif -%}
+        <div class="buy"><span class="qty"><button type="button" data-qty="-1" aria-label="{{ 'cart.fewer' | t }}">−</button><input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'product.quantity' | t }}"><button type="button" data-qty="1" aria-label="{{ 'cart.more' | t }}">+</button></span><button type="submit" class="btn bp" data-add{% unless current.available %} disabled{% endunless %}><span class="lbl">{% if current.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+        <p class="warn" role="alert" data-form-error hidden></p>
+        <a class="lk" href="{{ product.url }}">{{ 'product.full' | t }}</a>
+      </div>
+    {%- endform -%}
+  </div>
+{%- endif -%}

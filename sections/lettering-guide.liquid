@@ -1,0 +1,105 @@
+<section class="pad sec"><div class="gd">
+  {%- for block in section.blocks -%}{%- assign p = block.settings.product -%}{%- assign tone = forloop.index0 | modulo: 4 | plus: 1 -%}
+    <div {{ block.shopify_attributes }} class="let-{{ block.settings.font }}">{% if p != blank %}{% render 'product-pic', product: p, tone: tone, text: block.settings.word, sizes: '(min-width: 760px) 33vw, 100vw', loading: 'lazy' %}{% else %}<span class="pic g{{ tone }}">{{ 'product-1' | placeholder_svg_tag }}</span>{% endif %}<h2>{{ block.settings.heading }}</h2><p>{{ block.settings.text }}</p></div>
+  {%- endfor -%}
+</div>
+{%- if section.settings.heading != blank -%}<div class="sidep g6" style="margin-top: 44px"><h2>{{ section.settings.heading }}</h2><p>{{ section.settings.text }}</p>{% if section.settings.button != blank %}<a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="btn">{{ section.settings.button }}</a>{% endif %}</div>{%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Lettering guide",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Box heading",
+      "default": "See it on the real thing"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Box text",
+      "default": "Type a name on any product page and the picture changes as you go."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Try it"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "style",
+      "name": "Lettering style",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "word",
+          "label": "Name on the picture",
+          "default": "Theo"
+        },
+        {
+          "type": "select",
+          "id": "font",
+          "label": "Lettering",
+          "options": [
+            {
+              "value": "f1",
+              "label": "Heading font"
+            },
+            {
+              "value": "f2",
+              "label": "Text font"
+            },
+            {
+              "value": "f3",
+              "label": "Script font"
+            }
+          ],
+          "default": "f1"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Storybook"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Round and friendly."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lettering guide",
+      "blocks": [
+        {
+          "type": "style"
+        },
+        {
+          "type": "style"
+        },
+        {
+          "type": "style"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

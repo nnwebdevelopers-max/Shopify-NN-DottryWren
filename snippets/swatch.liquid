@@ -1,0 +1,25 @@
+{%- comment -%}
+  Prints the CSS color (or picture) of an option value.
+  value: name of the value, option_value: the Shopify object, if there is one
+{%- endcomment -%}
+{%- liquid
+  assign out = ''
+  if option_value.swatch.image
+    assign pic = option_value.swatch.image | image_url: width: 80
+    assign out = 'url(' | append: pic | append: ')'
+  elsif option_value.swatch.color
+    assign out = option_value.swatch.color
+  else
+    assign wanted = value | downcase | strip
+    assign lines = settings.swatch_colors | newline_to_br | split: '<br />'
+    for line in lines
+      assign pair = line | split: ':'
+      assign name = pair[0] | downcase | strip
+      if name == wanted
+        assign out = pair[1] | strip
+        break
+      endif
+    endfor
+  endif
+  echo out
+-%}

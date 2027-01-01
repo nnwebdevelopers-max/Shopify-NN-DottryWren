@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "title": {
+      "type": "page-title",
+      "settings": {
+        "text": "Three lettering styles, up to 10 letters, no extra cost."
+      }
+    },
+    "guide": {
+      "type": "lettering-guide",
+      "blocks": {
+        "style_1": {
+          "type": "style",
+          "settings": {
+            "product": "harbor-tote",
+            "word": "Theo",
+            "font": "f1",
+            "heading": "Storybook",
+            "text": "Lorem ipsum dolor sit amet, consectetur."
+          }
+        },
+        "style_2": {
+          "type": "style",
+          "settings": {
+            "product": "ball-cap",
+            "word": "THEO",
+            "font": "f2",
+            "heading": "Block",
+            "text": "Lorem ipsum dolor sit amet, consectetur."
+          }
+        },
+        "style_3": {
+          "type": "style",
+          "settings": {
+            "product": "name-pillow",
+            "word": "Theo",
+            "font": "f3",
+            "heading": "Script",
+            "text": "Lorem ipsum dolor sit amet, consectetur."
+          }
+        }
+      },
+      "block_order": [
+        "style_1",
+        "style_2",
+        "style_3"
+      ],
+      "settings": {
+        "heading": "See it on the real thing",
+        "text": "Type a name on any product page and the picture changes as you go.",
+        "button": "Try the Harbor tote",
+        "link": "shopify://products/harbor-tote"
+      }
+    }
+  },
+  "order": [
+    "title",
+    "guide"
+  ]
+}

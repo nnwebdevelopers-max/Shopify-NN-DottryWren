@@ -1,0 +1,408 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Patchwork",
+    "theme_version": "1.0.0",
+    "theme_author": "NN Developers",
+    "theme_documentation_url": "https://example.com/docs",
+    "theme_support_url": "https://example.com/support"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "A wide PNG, about 500 x 160 pixels. Your store name is shown if this is empty."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 80,
+        "max": 280,
+        "step": 10,
+        "unit": "px",
+        "default": 170
+      },
+      {
+        "type": "checkbox",
+        "id": "show_mark",
+        "label": "Show the bird beside the store name",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Browser tab icon",
+        "info": "Square, at least 96 x 96 pixels"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Page background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "ink",
+            "label": "Text and dark areas",
+            "default": "#0B3437"
+          },
+          {
+            "type": "color",
+            "id": "deep",
+            "label": "Strong accent (white text sits on it)",
+            "default": "#B5105F"
+          },
+          {
+            "type": "color",
+            "id": "primary",
+            "label": "Main color",
+            "default": "#FF8AC5"
+          },
+          {
+            "type": "color",
+            "id": "secondary",
+            "label": "Second color",
+            "default": "#7FE3D9"
+          },
+          {
+            "type": "color",
+            "id": "tint",
+            "label": "Light main color",
+            "default": "#FFE3F0"
+          },
+          {
+            "type": "color",
+            "id": "tint_2",
+            "label": "Light main color, stronger",
+            "default": "#FFD3E8"
+          },
+          {
+            "type": "color",
+            "id": "tint_3",
+            "label": "Light second color",
+            "default": "#C9F2EC"
+          },
+          {
+            "type": "color",
+            "id": "soft",
+            "label": "Soft fabric color",
+            "default": "#FFE9B0"
+          },
+          {
+            "type": "color",
+            "id": "cream",
+            "label": "Cream",
+            "default": "#FFF1E3"
+          },
+          {
+            "type": "color",
+            "id": "coral",
+            "label": "Drawing color 1",
+            "default": "#FF6B57"
+          },
+          {
+            "type": "color",
+            "id": "gold",
+            "label": "Drawing color 2",
+            "default": "#FFCB47"
+          }
+        ],
+        "role": {
+          "background": "background",
+          "text": "ink",
+          "primary_button": "deep",
+          "on_primary_button": "background",
+          "primary_button_border": "deep",
+          "secondary_button": "background",
+          "on_secondary_button": "ink",
+          "secondary_button_border": "ink",
+          "icons": "ink",
+          "links": "deep"
+        }
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Store color scheme",
+        "default": "scheme-1",
+        "info": "Changes the whole store. Edit any scheme above to make it your own."
+      },
+      {
+        "type": "header",
+        "content": "Color bar for shoppers"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_color_bar",
+        "label": "Let visitors try every scheme",
+        "default": false,
+        "info": "Useful for a demo store. Leave it off in a real shop."
+      },
+      {
+        "type": "text",
+        "id": "scheme_names",
+        "label": "Scheme names",
+        "default": "Bubblegum, Lemonade, Garden, Lavender, Seaside, Poppy, Holly, Inkwell",
+        "info": "In order, separated by commas"
+      }
+    ]
+  },
+  {
+    "name": "Lettering",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Headings",
+        "default": "caprasimo_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Text",
+        "default": "figtree_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "script_font",
+        "label": "Script lettering",
+        "default": "lobster_n4"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "picture_fit",
+        "label": "Product pictures",
+        "options": [
+          {
+            "value": "cut",
+            "label": "Cut-out on a colored patch"
+          },
+          {
+            "value": "full",
+            "label": "Full photo"
+          }
+        ],
+        "default": "cut",
+        "info": "Cut-out suits pictures with a clear background"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_sku",
+        "label": "Show item number",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_stock",
+        "label": "Show stock label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_quick_view",
+        "label": "Show Quick view",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_wishlist",
+        "label": "Show wishlist button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_compare",
+        "label": "Show compare button",
+        "default": true
+      },
+      {
+        "type": "page",
+        "id": "wishlist_page",
+        "label": "Wishlist page"
+      },
+      {
+        "type": "page",
+        "id": "compare_page",
+        "label": "Compare page"
+      }
+    ]
+  },
+  {
+    "name": "Product options",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "List option names, separated by commas. Options that are not listed are shown as buttons."
+      },
+      {
+        "type": "text",
+        "id": "swatch_options",
+        "label": "Shown as color swatches",
+        "default": "Color, Colour"
+      },
+      {
+        "type": "text",
+        "id": "dropdown_options",
+        "label": "Shown as a dropdown",
+        "default": "Capacity, Dimensions, Fabric, Filling"
+      },
+      {
+        "type": "text",
+        "id": "checkbox_options",
+        "label": "Shown as a checkbox",
+        "default": "Gift box, Laptop sleeve, Inside pocket, Waterproof backing, Back number",
+        "info": "For options with two values. The first is unticked, the second is ticked."
+      },
+      {
+        "type": "textarea",
+        "id": "swatch_colors",
+        "label": "Swatch colors",
+        "default": "Pink: #FF8AC5\nBerry: #B5105F\nAqua: #5FD3C8\nTeal: #0B4A4D\nButter: #FFCB47\nCoral: #FF6B57\nCream: #FFF6E9",
+        "info": "One color on each line. Swatches set on the product are used first."
+      }
+    ]
+  },
+  {
+    "name": "Personalizing",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_names",
+        "label": "Show sample names on product pictures",
+        "default": true,
+        "info": "Needs the product details name_spot and sample_name. See the README."
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "After adding to cart",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Open the side cart"
+          },
+          {
+            "value": "toast",
+            "label": "Show a short message"
+          },
+          {
+            "value": "page",
+            "label": "Go to the cart page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping",
+        "label": "Free shipping from",
+        "default": 75,
+        "info": "In your store currency. Leave empty to hide the progress bar."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_note",
+        "label": "Show order note",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount",
+        "label": "Show discount code box",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_express",
+        "label": "Show express payment buttons on the cart page",
+        "default": true
+      },
+      {
+        "type": "product",
+        "id": "gift_wrap",
+        "label": "Gift wrap product",
+        "info": "Its price is charged for each wrapped item. Leave empty to hide gift wrap."
+      }
+    ]
+  },
+  {
+    "name": "Social links",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_x",
+        "label": "X"
+      }
+    ]
+  },
+  {
+    "name": "Help buttons",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_text_size",
+        "label": "Show larger text button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_contact_button",
+        "label": "Show contact button",
+        "default": true
+      },
+      {
+        "type": "page",
+        "id": "contact_page",
+        "label": "Contact page"
+      }
+    ]
+  }
+]

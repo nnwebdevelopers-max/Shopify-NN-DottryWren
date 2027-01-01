@@ -1,0 +1,21 @@
+<div class="pad tb"><h1>{{ section.settings.heading }}</h1><p>{{ section.settings.text }}</p></div>
+<section class="pad sec"><div class="emp e404"><div class="mini" style="margin: 0"><span class="pic g1" style="border-radius: 22px"><svg viewBox="0 0 400 400" aria-hidden="true"><text x="200" y="250" text-anchor="middle" font-size="150" class="nm" style="fill: var(--deep)">404</text></svg></span></div><a href="{{ routes.root_url }}" class="btn">{{ 'missing.back' | t }}</a> <a href="{{ routes.search_url }}" class="lk">{{ 'missing.search' | t }}</a></div></section>
+{% schema %}
+{
+  "name": "Page not found",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We can’t find that page"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "It may have moved, or the link has a typo."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+<div class="pad tb">{%- assign title = 'cart.title' | t -%}{% render 'breadcrumbs', title: title %}<h1>{{ title }}</h1></div>
+<section class="pad sec" data-cart-page data-cart-section="{{ section.id }}">
+  <div data-cart-body>
+    {%- if cart.item_count == 0 -%}
+      <div class="emp cart-empty"><p>{{ 'cart.empty' | t }}</p><a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.start' | t }}</a></div>
+    {%- else -%}
+      <div class="cartg">
+        <div>{% render 'cart-progress' %}{% render 'cart-lines' %}</div>
+        <aside class="sum"><h2>{{ 'cart.summary' | t }}</h2>{% render 'cart-totals', id: 'page' %}
+          {%- if settings.show_express and additional_checkout_buttons -%}<div class="xp"><p>{{ 'cart.faster' | t }}</p><div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div></div>{%- endif -%}
+          <a href="{{ routes.all_products_collection_url }}" class="lk">{{ 'cart.keep_shopping' | t }}</a></aside>
+      </div>
+    {%- endif -%}
+    <div class="svd" data-saved hidden><div class="svh"><h2>{{ 'cart.saved' | t }}</h2><button type="button" class="lk" data-saved-all>{{ 'cart.move_all' | t }}</button></div><div class="grid4" data-saved-list></div></div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{%- comment -%}
+  Draws a name on a product picture.
+  Uses the product details custom.name_spot ("x,y,width,size,style" on a 400 x 400 grid) and custom.sample_name.
+  color: color of the product in the picture
+{%- endcomment -%}
+{%- assign spot = product.metafields.custom.name_spot.value | default: product.metafields.custom.name_spot | split: ',' -%}
+{%- assign word = text | default: product.metafields.custom.sample_name.value | default: product.metafields.custom.sample_name -%}
+{%- if settings.show_names and spot.size >= 4 and word != blank -%}
+  {%- liquid
+    assign style = spot[4] | default: 'plain' | strip
+    if style == 'initial'
+      assign word = word | slice: 0, 1 | upcase
+    endif
+    assign ink = '#fff'
+    if style == 'accent'
+      assign ink = '#B5105F'
+    elsif style == 'wood'
+      assign ink = '#5E3210'
+    else
+      capture paint
+        render 'swatch', value: color
+      endcapture
+      assign paint = paint | strip
+      if paint contains '#'
+        assign bright = paint | color_brightness
+        if bright > 155
+          assign ink = '#0B3437'
+        endif
+      endif
+    endif
+    assign room = spot[2] | times: 100 | divided_by: word.size | divided_by: 62
+    assign size = spot[3] | times: 1 | at_most: room
+  -%}
+  <svg class="nov" viewBox="0 0 400 400" aria-hidden="true"{% if live %} data-name-art data-spot="{{ spot | join: ',' | escape }}" data-sample="{{ word | escape }}"{% endif %}><text x="{{ spot[0] }}" y="{{ spot[1] }}" font-size="{{ size }}" text-anchor="middle" fill="{{ ink }}">{{ word | escape }}</text></svg>
+{%- endif -%}

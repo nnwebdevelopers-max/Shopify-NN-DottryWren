@@ -1,0 +1,96 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "messages": {
+      "type": "announcement",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "strong": "Free shipping over $75.",
+            "text": "Names stitched free.",
+            "link_text": "Shipping details",
+            "link": "shopify://pages/shipping-returns"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "strong": "New in the shop.",
+            "text": "Lorem ipsum dolor sit amet.",
+            "link_text": "See what is new",
+            "link": "shopify://collections/new-arrivals"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2"
+      ],
+      "settings": {
+        "show_social": true,
+        "speed": 6
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "menu_style_1": {
+          "type": "menu_style",
+          "settings": {
+            "item": "Shop",
+            "style": "columns"
+          }
+        },
+        "menu_style_2": {
+          "type": "menu_style",
+          "settings": {
+            "item": "Bags",
+            "style": "pictures"
+          }
+        },
+        "menu_style_3": {
+          "type": "menu_style",
+          "settings": {
+            "item": "Home",
+            "style": "promo",
+            "heading": "The kitchen shelf",
+            "text": "Boards, mugs and towels",
+            "link": "shopify://collections/kitchen"
+          }
+        },
+        "menu_style_4": {
+          "type": "menu_style",
+          "settings": {
+            "item": "Gifts",
+            "style": "tabs"
+          }
+        },
+        "menu_style_5": {
+          "type": "menu_style",
+          "settings": {
+            "item": "Kids",
+            "style": "dropdown"
+          }
+        }
+      },
+      "block_order": [
+        "menu_style_1",
+        "menu_style_2",
+        "menu_style_3",
+        "menu_style_4",
+        "menu_style_5"
+      ],
+      "settings": {
+        "menu": "main-menu",
+        "name": "Dotty Wren",
+        "sticky": false
+      }
+    }
+  },
+  "order": [
+    "messages",
+    "header"
+  ]
+}

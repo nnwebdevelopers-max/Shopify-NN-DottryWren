@@ -1,0 +1,9 @@
+{
+  "name": "dotty-wren-theme",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:store": "node tests/store/run.js",
+    "check": "shopify theme check"
+  }
+}

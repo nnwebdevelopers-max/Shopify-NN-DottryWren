@@ -1,0 +1,36 @@
+<div class="pad tb">{% render 'breadcrumbs', title: blog.title %}<h1>{{ blog.title }}</h1></div>
+<section class="pad sec">
+  {%- if section.settings.show_tags and blog.all_tags.size > 1 -%}<nav class="tags" aria-label="{{ 'blog.topics' | t }}"><a class="chip{% if current_tags == blank %} on{% endif %}" href="{{ blog.url }}">{{ 'blog.all' | t }}</a>{%- for tag in blog.all_tags -%}<a class="chip{% if current_tags contains tag %} on{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>{%- endfor -%}</nav>{%- endif -%}
+  {%- paginate blog.articles by section.settings.per_page -%}
+    <div class="posts">{%- for article in blog.articles -%}{% render 'post-card', article: article, show_date: section.settings.show_date %}{%- endfor -%}</div>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{
+  "name": "Journal",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Posts on each page",
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show topics",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

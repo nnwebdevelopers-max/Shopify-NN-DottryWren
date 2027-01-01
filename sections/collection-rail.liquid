@@ -1,0 +1,35 @@
+<section style="padding-top: clamp(56px, 6vw, 88px); padding-bottom: clamp(56px, 6vw, 88px); overflow: hidden">
+  <div class="pad hd"><h2>{{ section.settings.heading }}</h2><div style="display: flex; gap: 10px"><button type="button" class="arrow" data-rail="-1" aria-label="{{ 'general.earlier' | t }}">{% render 'icon', name: 'left', size: 24 %}</button><button type="button" class="arrow" data-rail="1" aria-label="{{ 'general.more' | t }}">{% render 'icon', name: 'right', size: 24 %}</button></div></div>
+  <div class="rail pad" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+    {%- assign tones = '1,2,3,4,1,6,3,2' | split: ',' -%}
+    {%- for collection in section.settings.collections -%}{%- assign i = forloop.index0 | modulo: 8 -%}
+      <a href="{{ collection.url }}" class="card">{% render 'collection-pic', collection: collection, tone: tones[i], sizes: '282px' %}<strong class="cname">{{ collection.title }}</strong><span>{{ 'collection.styles' | t: count: collection.all_products_count }}</span></a>
+    {%- else -%}
+      {%- for i in (1..6) -%}<span class="card"><span class="pic g{{ i }}">{{ 'collection-1' | placeholder_svg_tag }}</span><strong class="cname">{{ 'home.sample_collection' | t }}</strong></span>{%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Who is it for?"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections",
+      "limit": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection slider"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart"
+    },
+    "thanks": {
+      "type": "thank-you",
+      "settings": {
+        "heading": "Thank you!",
+        "button": "Ask about a bulk order",
+        "link": "shopify://pages/contact-us",
+        "signature": "Dotty Wren",
+        "products": [
+          "ball-cap",
+          "road-trip-tumbler",
+          "tag-keychain"
+        ]
+      }
+    }
+  },
+  "order": [
+    "main",
+    "thanks"
+  ]
+}

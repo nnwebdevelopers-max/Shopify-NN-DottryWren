@@ -1,0 +1,28 @@
+<div data-recent="{{ product.handle }}" data-limit="{{ section.settings.count }}"><section class="pad sec" hidden data-recent-box><h2 style="margin-bottom: 30px">{{ section.settings.heading }}</h2><div class="grid4" data-recent-list></div></section></div>
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You looked at"
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "Products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed"
+    }
+  ]
+}
+{% endschema %}

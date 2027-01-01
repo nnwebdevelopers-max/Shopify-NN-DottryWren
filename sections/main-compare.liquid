@@ -1,0 +1,15 @@
+<div class="pad tb">{% render 'breadcrumbs', title: page.title %}<h1>{{ page.title }}</h1><p>{{ section.settings.text }}</p></div>
+<section class="pad sec"><div class="tbar" hidden data-compare-bar><p class="cnt"></p><button type="button" class="lk" data-compare-clear>{{ 'compare.clear' | t }}</button></div><div class="cmpw" tabindex="0" role="region" aria-label="{{ page.title | escape }}"><div class="cmpt" data-compare-table></div></div><div class="emp" data-compare-empty hidden><p>{{ 'compare.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.start' | t }}</a></div></section>
+{% schema %}
+{
+  "name": "Compare",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Up to four products, side by side."
+    }
+  ]
+}
+{% endschema %}

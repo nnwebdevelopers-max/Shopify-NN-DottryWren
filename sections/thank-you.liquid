@@ -1,0 +1,55 @@
+<section class="thx" aria-labelledby="thx-{{ section.id }}">
+  <svg class="rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q500 62 1000 12" fill="none" stroke="var(--ink)" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+  <div class="pad thg">
+    <div class="thn"><i class="peg"></i><div class="thc"><h2 id="thx-{{ section.id }}">{{ section.settings.heading }}</h2><div class="rte">{{ section.settings.text }}</div><div>{% if section.settings.button != blank %}<a href="{{ section.settings.link | default: settings.contact_page.url }}" class="btn">{{ section.settings.button }}</a>{% endif %}<span class="sig">{{ section.settings.signature | default: shop.name }}</span></div></div></div>
+    {%- for product in section.settings.products limit: 3 -%}{%- assign tone = forloop.index | modulo: 4 | plus: 1 -%}<a class="thp" href="{{ product.url }}" aria-label="{{ product.title | escape }}"><i class="peg"></i><span class="prt" style="display: block">{% render 'product-pic', product: product, tone: tone, sizes: '220px', loading: 'lazy' %}</span></a>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Thank-you note",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Thank you!"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Nearly everything here is made after you order it, then checked by hand before it leaves us. If yours isn’t right, tell us and we’ll fix it.</p><p>Planning something bigger? We put names and logos on caps, tees, tumblers, keychains and more for teams, shops and events.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Ask about a bulk order"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Goes to your contact page if empty"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature",
+      "info": "Your store name is used if empty"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products on the line",
+      "limit": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "Thank-you note"
+    }
+  ]
+}
+{% endschema %}

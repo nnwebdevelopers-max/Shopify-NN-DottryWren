@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "name": "By product",
+            "collections": [
+              "bags",
+              "backpacks",
+              "cozy",
+              "drinkware",
+              "tops",
+              "caps",
+              "baby",
+              "kitchen",
+              "holiday",
+              "jewelry",
+              "desk",
+              "travel",
+              "teachers",
+              "sale"
+            ]
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "name": "For someone",
+            "collections": [
+              "for-mom",
+              "for-dad",
+              "graduates",
+              "thank-yous",
+              "teachers"
+            ]
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "name": "Occasions",
+            "collections": [
+              "weddings",
+              "birthdays",
+              "housewarming",
+              "holiday",
+              "new-baby"
+            ]
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "name": "For fun",
+            "collections": [
+              "beach-days",
+              "game-day",
+              "book-lovers",
+              "new-arrivals"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "group_2",
+        "group_3",
+        "group_4"
+      ],
+      "settings": {
+        "text": "Pick a patch to start shopping.",
+        "new_collection": "new-arrivals",
+        "sale_collection": "sale"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": [
+    "main",
+    "newsletter"
+  ]
+}

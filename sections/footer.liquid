@@ -1,0 +1,156 @@
+<footer class="pad ft">
+  <div class="foot">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        {%- case block.type -%}
+          {%- when 'brand' -%}
+            <div class="wm wmf">{% if settings.show_mark %}{% render 'mark' %}{% endif %}<span>{{ block.settings.name | default: shop.name }}</span></div>
+            <p style="margin: 14px 0">{{ block.settings.text }}</p>
+            {% render 'social' %}
+          {%- when 'menu' -%}
+            <h3>{{ block.settings.heading }}</h3>
+            <ul>{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+          {%- when 'text' -%}
+            <h3>{{ block.settings.heading }}</h3>
+            <div>{{ block.settings.text }}</div>
+          {%- when 'newsletter' -%}
+            <h3>{{ block.settings.heading }}</h3>
+            {%- form 'customer', id: 'footer-news' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <input class="pill" type="email" name="contact[email]" required autocomplete="email" aria-label="{{ 'newsletter.email' | t }}" placeholder="{{ 'newsletter.email' | t }}" style="color: var(--ink)">
+              <button type="submit" class="btn" style="background: var(--deep)">{{ 'newsletter.button' | t }}</button>
+              {%- if form.posted_successfully? -%}<p role="status">{{ 'newsletter.done' | t }}</p>{%- endif -%}
+            {%- endform -%}
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="ftb">
+    <div><p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.small_text }}</p>
+      {%- if section.settings.show_policies and shop.policies.size > 0 -%}<p>{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a> {%- unless forloop.last %} · {% endunless -%}{%- endfor -%}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.show_language or section.settings.show_country -%}
+      {%- form 'localization', class: 'row2', data-localize: '' -%}
+        {%- if section.settings.show_country and localization.available_countries.size > 1 -%}
+          <label class="sort"><span class="vh">{{ 'footer.country' | t }}</span><select name="country_code">{%- for country in localization.available_countries -%}<option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }})</option>{%- endfor -%}</select></label>
+        {%- endif -%}
+        {%- if section.settings.show_language and localization.available_languages.size > 1 -%}
+          <label class="sort"><span class="vh">{{ 'footer.language' | t }}</span><select name="locale_code">{%- for language in localization.available_languages -%}<option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize }}</option>{%- endfor -%}</select></label>
+        {%- endif -%}
+      {%- endform -%}
+    {%- endif -%}
+    {%- if section.settings.show_payment -%}<div class="pay">{%- for type in shop.enabled_payment_types -%}<span>{{ type | payment_type_svg_tag }}</span>{%- endfor -%}</div>{%- endif -%}
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_text",
+      "label": "Small text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show store policies",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country",
+      "label": "Show country picker",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "Show language picker",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Store name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "info": "Leave empty to use your store name"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Gifts with a name on them, sewn and printed to order."
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Contact"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Monday to Friday, 9am to 5pm</p>"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Get our letters"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

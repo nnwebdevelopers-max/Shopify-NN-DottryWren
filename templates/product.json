@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title_1": {
+          "type": "title",
+          "settings": {
+            "show_vendor": true
+          }
+        },
+        "price_2": {
+          "type": "price",
+          "settings": {
+            "note": "Discounts appear in your cart."
+          }
+        },
+        "options_3": {
+          "type": "options",
+          "settings": {}
+        },
+        "personalize_4": {
+          "type": "personalize",
+          "settings": {
+            "label": "Name or initials, free",
+            "max": 10,
+            "styles": "Storybook, Block, Script"
+          }
+        },
+        "buy_5": {
+          "type": "buy",
+          "settings": {
+            "show_express": true,
+            "low": 10
+          }
+        },
+        "pickup_6": {
+          "type": "pickup",
+          "settings": {}
+        },
+        "points_7": {
+          "type": "points",
+          "settings": {
+            "text_1": "<p><strong>Free shipping over $75.</strong> Worked out at checkout.</p>",
+            "text_2": "<p><strong>Names stitched free</strong> on most items.</p>",
+            "text_3": "<p><strong>Ready in 3 to 5 working days</strong> when personalized.</p>",
+            "text_4": "<p><strong>Ordering in bulk?</strong> <a href=\"/pages/contact-us\">Ask for a custom price.</a></p>"
+          }
+        },
+        "share_8": {
+          "type": "share",
+          "settings": {}
+        },
+        "description_9": {
+          "type": "description",
+          "settings": {
+            "heading": "Product overview"
+          }
+        },
+        "tab_10": {
+          "type": "tab",
+          "settings": {
+            "heading": "Shipping and returns",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+          }
+        },
+        "tab_11": {
+          "type": "tab",
+          "settings": {
+            "heading": "Got questions?",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+          }
+        },
+        "tab_12": {
+          "type": "tab",
+          "settings": {
+            "heading": "Reviews",
+            "text": "<p>No reviews yet. Your reviews app appears here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_1",
+        "price_2",
+        "options_3",
+        "personalize_4",
+        "buy_5",
+        "pickup_6",
+        "points_7",
+        "share_8",
+        "description_9",
+        "tab_10",
+        "tab_11",
+        "tab_12"
+      ],
+      "settings": {
+        "links": "quick-links",
+        "show_bar": true,
+        "show_secure": true,
+        "full_word": "The finish"
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Made especially for you",
+        "count": 4
+      }
+    },
+    "rail": {
+      "type": "collection-rail",
+      "settings": {
+        "heading": "Keep browsing",
+        "collections": [
+          "bags",
+          "backpacks",
+          "cozy",
+          "drinkware",
+          "tops",
+          "caps",
+          "baby",
+          "kitchen",
+          "holiday",
+          "jewelry",
+          "desk",
+          "travel"
+        ]
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "You looked at",
+        "count": 4
+      }
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": [
+    "main",
+    "related",
+    "rail",
+    "recent",
+    "newsletter"
+  ]
+}

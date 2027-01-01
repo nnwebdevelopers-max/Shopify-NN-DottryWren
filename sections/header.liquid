@@ -1,0 +1,177 @@
+<header class="hdr{% if section.settings.sticky %} stay{% endif %}" data-header>
+  <div class="head pad">
+    <button type="button" class="mbtn" data-open="mobile-menu" aria-label="{{ 'header.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+    <a class="logo wm" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: loading: 'eager', width: settings.logo_width, alt: shop.name, sizes: '280px' }}
+      {%- else -%}
+        {%- if settings.show_mark -%}{% render 'mark' %}{%- endif -%}<span>{{ section.settings.name | default: shop.name }}</span>
+      {%- endif -%}
+    </a>
+    <form class="search" role="search" action="{{ routes.search_url }}" method="get" data-search>
+      <input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'header.search' | t }}" placeholder="{{ 'header.search' | t }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+      <input type="hidden" name="type" value="product">
+      <button type="submit" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search' %}</button>
+      <div class="sres" id="search-results" data-search-results hidden></div>
+    </form>
+    {%- if shop.customer_accounts_enabled -%}
+      <a class="util" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}{{ 'header.account' | t }}{% else %}{{ 'header.log_in' | t }}{% endif %}">{% render 'icon', name: 'user', size: 24 %}<span class="ul">{% if customer %}{{ 'header.account_short' | t }}{% else %}{{ 'header.log_in' | t }}{% endif %}</span></a>
+    {%- endif -%}
+    {%- if settings.show_wishlist and settings.wishlist_page != blank -%}
+      <a class="util" href="{{ settings.wishlist_page.url }}" aria-label="{{ 'wishlist.title' | t }}">{% render 'icon', name: 'heart', size: 24 %}<span class="ul">{{ 'wishlist.title' | t }}</span><span class="n" data-count="wish"></span></a>
+    {%- endif -%}
+    <a class="util" href="{{ routes.cart_url }}" data-cart-link aria-label="{{ 'header.cart' | t }}">{% render 'icon', name: 'bag', size: 24 %}<span class="ul">{{ 'header.cart' | t }}</span><span class="n" data-count="cart">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
+  </div>
+  <nav class="nav" aria-label="{{ 'header.main' | t }}">
+    {%- for link in section.settings.menu.links -%}
+      {%- liquid
+        assign style = 'dropdown'
+        assign card = blank
+        for block in section.blocks
+          assign wanted = block.settings.item | handleize
+          if wanted == link.handle
+            assign style = block.settings.style
+            assign card = block
+          endif
+        endfor
+      -%}
+      {%- if link.links.size == 0 -%}
+        <div><a class="top1" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></div>
+      {%- else -%}
+        <div class="{% if style == 'dropdown' %}drop{% endif %}" data-menu{% if card %} {{ card.shopify_attributes }}{% endif %}>
+          <button type="button" aria-expanded="false" aria-controls="menu-{{ forloop.index }}">{{ link.title }}</button>
+          <div class="panel{% unless style == 'dropdown' %} pad{% endunless %}" id="menu-{{ forloop.index }}">{% render 'menu-panel', link: link, style: style, card: card %}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+</header>
+<dialog class="mnav" id="mobile-menu" aria-label="{{ 'header.menu' | t }}">
+  <div class="in">
+    <div class="dh"><h2>{{ 'header.menu' | t }}</h2><button type="button" class="rx" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 18 %}</button></div>
+    <div class="sc">
+      {%- for link in section.settings.menu.links -%}
+        {%- if link.links.size == 0 -%}<a class="one" href="{{ link.url }}">{{ link.title }}</a>
+        {%- else -%}
+          <details><summary>{{ link.title }}{% render 'icon', name: 'down', size: 18 %}</summary>
+            <a href="{{ link.url }}"><strong>{{ 'header.see_all' | t }}</strong></a>
+            {%- for child in link.links -%}
+              {%- if child.links.size == 0 -%}<a href="{{ child.url }}">{{ child.title }}</a>
+              {%- else -%}<details><summary>{{ child.title }}{% render 'icon', name: 'down', size: 16 %}</summary>{%- for grand in child.links -%}<a href="{{ grand.url }}">{{ grand.title }}</a>{%- endfor -%}</details>{%- endif -%}
+            {%- endfor -%}
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if shop.customer_accounts_enabled -%}<a class="one" href="{{ routes.account_url }}">{{ 'header.account' | t }}</a>{%- endif -%}
+      <div style="margin-top: 20px">{% render 'social' %}</div>
+    </div>
+  </div>
+</dialog>
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name shown beside the bird",
+      "info": "Leave empty to use your store name"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Keep the header in view",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_style",
+      "name": "Menu style",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Choose how one menu opens. Menus without a style use a simple dropdown."
+        },
+        {
+          "type": "text",
+          "id": "item",
+          "label": "Menu name",
+          "info": "Exactly as it appears in your menu"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            },
+            {
+              "value": "columns",
+              "label": "Columns"
+            },
+            {
+              "value": "pictures",
+              "label": "Pictures"
+            },
+            {
+              "value": "tabs",
+              "label": "Tabs with pictures"
+            },
+            {
+              "value": "promo",
+              "label": "List with a picture card"
+            }
+          ],
+          "default": "columns"
+        },
+        {
+          "type": "header",
+          "content": "Picture card",
+          "visible_if": "{{ block.settings.style == 'promo' }}"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture",
+          "info": "800 x 600 pixels",
+          "visible_if": "{{ block.settings.style == 'promo' }}"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Made for your home",
+          "visible_if": "{{ block.settings.style == 'promo' }}"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "See what is new",
+          "visible_if": "{{ block.settings.style == 'promo' }}"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "visible_if": "{{ block.settings.style == 'promo' }}"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

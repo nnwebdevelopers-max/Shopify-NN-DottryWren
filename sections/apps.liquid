@@ -1,0 +1,24 @@
+<section class="{% if section.settings.boxed %}pad sec{% endif %}">{%- for block in section.blocks -%}{% render block %}{%- endfor -%}</section>
+{% schema %}
+{
+  "name": "Apps",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "boxed",
+      "label": "Add space around it",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apps"
+    }
+  ]
+}
+{% endschema %}

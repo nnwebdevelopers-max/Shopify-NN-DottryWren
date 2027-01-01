@@ -1,0 +1,50 @@
+{%- comment -%}
+  Product options as swatches, buttons, a dropdown or a checkbox. Theme settings decide which.
+  product, form_id
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign as_swatch = settings.swatch_options | downcase | replace: ', ', ',' | split: ','
+  assign as_select = settings.dropdown_options | downcase | replace: ', ', ',' | split: ','
+  assign as_check = settings.checkbox_options | downcase | replace: ', ', ',' | split: ','
+-%}
+{%- unless product.has_only_default_variant -%}
+  {%- for option in product.options_with_values -%}
+    {%- liquid
+      assign name = option.name | downcase
+      assign kind = 'buttons'
+      if as_swatch contains name
+        assign kind = 'swatch'
+      elsif as_select contains name
+        assign kind = 'select'
+      elsif as_check contains name and option.values.size == 2
+        assign kind = 'check'
+      endif
+      assign field = form_id | append: '-' | append: option.position
+      assign at = option.position | minus: 1
+    -%}
+    {%- case kind -%}
+      {%- when 'select' -%}
+        <div class="fg" data-option="{{ at }}"><label class="lg" for="{{ field }}">{{ option.name }}</label>
+          <select class="fld" id="{{ field }}" data-option-input>
+            {%- for value in option.values -%}<option value="{{ value | escape }}"{% if value.selected %} selected{% endif %}>{{ value }}</option>{%- endfor -%}
+          </select></div>
+      {%- when 'check' -%}
+        <div class="fg" data-option="{{ at }}"><label class="ck"><input type="checkbox" data-option-input data-off="{{ option.values[0] | escape }}" data-on="{{ option.values[1] | escape }}"{% if option.values[1].selected %} checked{% endif %}> <strong>{{ option.name }}</strong></label></div>
+      {%- else -%}
+        <fieldset class="fg opt" data-option="{{ at }}"><legend>{{ option.name }}: <span data-option-now>{{ current.options[at] }}</span></legend>
+          <div>
+            {%- for value in option.values -%}
+              <label class="{% if kind == 'swatch' %}sw{% else %}sz{% endif %}"><input type="radio" name="{{ field }}" value="{{ value | escape }}" data-option-input{% if value.selected %} checked{% endif %}>{% if kind == 'swatch' %}<i class="dot" style="--a: {% render 'swatch', value: value, option_value: value %}"></i>{% endif %}{{ value }}</label>
+            {%- endfor -%}
+          </div></fieldset>
+    {%- endcase -%}
+  {%- endfor -%}
+{%- endunless -%}
+<script type="application/json" data-variants>
+  [
+    {%- for v in product.variants -%}
+      {"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"price":{{ v.price }},"was":{{ v.compare_at_price | default: 0 }},"sku":{{ v.sku | json }},"media":{{ v.featured_media.id | default: 0 }},"img":{{ v.featured_media.preview_image | image_url: width: 720 | json }},"left":{% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}{{ v.inventory_quantity }}{% else %}-1{% endif %}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+</script>

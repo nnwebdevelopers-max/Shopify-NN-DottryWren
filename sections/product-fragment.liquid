@@ -1,0 +1,18 @@
+{%- comment -%} One product, fetched by the script for the wishlist, compare and recently viewed lists. {%- endcomment -%}
+{%- if product -%}
+  {%- assign first = product.selected_or_first_available_variant -%}
+  <div data-fragment="card">{% render 'product-card', product: product, tone: 1, loading: 'lazy' %}</div>
+  <div data-fragment="compare">
+    <div class="cmpc" data-compare-col="{{ product.handle }}">
+      <div class="px"><a href="{{ product.url }}">{% render 'product-pic', product: product, tone: 1, loading: 'lazy' %}</a><span class="hb"><button type="button" class="ib" data-compare="{{ product.handle }}" aria-pressed="true" aria-label="{{ 'compare.remove' | t: title: product.title }}">{% render 'icon', name: 'close' %}</button></span></div>
+      <div><a class="pn" href="{{ product.url }}">{{ product.title }}</a></div>
+      <div><span class="k">{{ 'compare.price' | t }}</span><span class="pr">{% render 'price', product: product %}</span></div>
+      <div><span class="k">{{ 'compare.stock' | t }}</span><span class="stk{% unless product.available %} no{% endunless %}">{% if product.available %}{{ 'product.in_stock' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span></div>
+      <div><span class="k">{{ 'compare.type' | t }}</span>{{ product.type | default: '–' }}</div>
+      <div><span class="k">{{ 'compare.brand' | t }}</span>{{ product.vendor }}</div>
+      <div><span class="k">{{ 'compare.options' | t }}</span>{%- if product.has_only_default_variant -%}–{%- else -%}{%- for o in product.options_with_values -%}<p><strong>{{ o.name }}:</strong> {{ o.values | join: ', ' }}</p>{%- endfor -%}{%- endif -%}</div>
+      <div><span class="k">{{ 'compare.about' | t }}</span>{{ product.description | strip_html | truncatewords: 22 }}</div>
+      <div>{%- if product.available == false -%}<button type="button" class="btn ac" disabled>{{ 'product.sold_out' | t }}</button>{%- elsif product.has_only_default_variant -%}<button type="button" class="btn ac" data-add="{{ first.id }}"><span class="lbl">{{ 'product.add' | t }}</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></button>{%- else -%}<button type="button" class="btn ac" data-quick-view="{{ product.url }}">{{ 'product.choose' | t }}</button>{%- endif -%}</div>
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,15 @@
+<div class="pad tb">{% render 'breadcrumbs', title: page.title %}<h1>{{ page.title }}</h1><p>{{ section.settings.text }}</p></div>
+<section class="pad sec"><div class="tbar" hidden data-wish-bar><p class="cnt" data-wish-n data-one="{{ 'wishlist.count_one' | t }}" data-many="{{ 'wishlist.count_many' | t }}"></p><button type="button" class="lk" data-wish-clear>{{ 'wishlist.clear' | t }}</button></div><div class="grid4" data-wish-list></div><div class="emp" data-wish-none hidden><p>{{ 'wishlist.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.start' | t }}</a></div></section>
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Saved on this device."
+    }
+  ]
+}
+{% endschema %}

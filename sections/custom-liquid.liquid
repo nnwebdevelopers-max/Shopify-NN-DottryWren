@@ -1,0 +1,25 @@
+{%- if section.settings.boxed -%}<section class="pad sec">{{ section.settings.code }}</section>{%- else -%}{{ section.settings.code }}{%- endif -%}
+{% schema %}
+{
+  "name": "Custom code",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "code",
+      "label": "Code",
+      "info": "For app snippets and other custom code"
+    },
+    {
+      "type": "checkbox",
+      "id": "boxed",
+      "label": "Add space around it",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom code"
+    }
+  ]
+}
+{% endschema %}

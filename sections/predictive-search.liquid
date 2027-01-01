@@ -1,0 +1,8 @@
+{%- if predictive_search.performed -%}
+  {%- assign r = predictive_search.resources -%}
+  {%- if r.products.size > 0 -%}<h3>{{ 'search.products' | t }}</h3>{%- for product in r.products -%}<a href="{{ product.url }}" role="option" aria-selected="false" id="sr-{{ forloop.index }}">{% render 'product-pic', product: product, tone: 1, sizes: '54px', names: false, loading: 'lazy' %}<span>{{ product.title }}</span><span class="pr">{% render 'price', product: product %}</span></a>{%- endfor -%}{%- endif -%}
+  {%- if r.collections.size > 0 -%}<h3>{{ 'general.collections' | t }}</h3>{%- for c in r.collections -%}<a href="{{ c.url }}" role="option" aria-selected="false" id="sc-{{ forloop.index }}">{{ c.title }}</a>{%- endfor -%}{%- endif -%}
+  {%- if r.pages.size > 0 or r.articles.size > 0 -%}<h3>{{ 'search.pages' | t }}</h3>{%- for p in r.pages -%}<a href="{{ p.url }}" role="option" aria-selected="false" id="sp-{{ forloop.index }}">{{ p.title }}</a>{%- endfor -%}{%- for a in r.articles -%}<a href="{{ a.url }}" role="option" aria-selected="false" id="sa-{{ forloop.index }}">{{ a.title }}</a>{%- endfor -%}{%- endif -%}
+  {%- if r.products.size == 0 and r.collections.size == 0 and r.pages.size == 0 and r.articles.size == 0 -%}<p style="padding: 10px">{{ 'search.nothing' | t }}</p>{%- endif -%}
+  <a href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product"><strong>{{ 'search.all' | t }}</strong></a>
+{%- endif -%}

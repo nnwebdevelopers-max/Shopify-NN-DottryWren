@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{% if request.locale.iso_code == 'ar' or request.locale.iso_code == 'he' %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{- page_title -}}
+      {%- if current_tags %} – {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} – {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} – {{ shop.name }}{% endunless -%}
+    </title>
+    {% render 'meta-tags' %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">{%- endif -%}
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'css-vars' %}
+    <script src="{{ 'dw-core.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="vl scheme s-{{ settings.color_scheme.id }} pics-{{ settings.picture_fit }}" data-scheme="s-{{ settings.color_scheme.id }}">
+    <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+    {%- if template.name != 'cart' -%}{% section 'cart-drawer' %}{%- endif -%}
+    {% render 'helpers' %}
+  </body>
+</html>

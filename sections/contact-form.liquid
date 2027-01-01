@@ -1,0 +1,46 @@
+<section class="pad sec"><div class="two">
+  {%- form 'contact', class: 'frm' -%}
+    {%- if form.posted_successfully? -%}<p class="okm" role="status">{{ 'contact.done' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="fr2"><label><span class="lg">{{ 'contact.name' | t }}</span><input class="fld" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}"></label><label><span class="lg">{{ 'contact.email' | t }}</span><input class="fld" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label></div>
+    {%- if section.settings.show_order -%}<label><span class="lg">{{ 'contact.order' | t }}</span><input class="fld" type="text" name="contact[order]"></label>{%- endif -%}
+    <label><span class="lg">{{ 'contact.message' | t }}</span><textarea class="fld" rows="6" name="contact[body]" required>{{ form.body | escape }}</textarea></label>
+    <button type="submit" class="btn">{{ 'contact.send' | t }}</button>
+  {%- endform -%}
+  <div class="sidep g2"><h2>{{ section.settings.heading }}</h2><div class="rte">{{ section.settings.text }}</div>{% if section.settings.product != blank %}<div class="mini">{% render 'product-pic', product: section.settings.product, tone: 2, sizes: '210px', loading: 'lazy' %}</div>{% endif %}</div>
+</div></section>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_order",
+      "label": "Ask for an order number",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Side heading",
+      "default": "Talk to a person"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Side text",
+      "default": "<p>hello@example.com</p><p>(555) 010-0100</p><p>Monday to Friday, 9am to 5pm</p>"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product picture"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

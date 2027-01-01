@@ -1,0 +1,22 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'gift_card.title' | t }} – {{ shop.name }}</title>
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {% render 'css-vars' %}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="vl scheme s-{{ settings.color_scheme.id }}">
+    <main class="gcard"><div class="wm">{% render 'mark' %}<span>{{ shop.name }}</span></div>
+      <h1 style="font-family: var(--fh); font-weight: 400; margin: 0">{{ 'gift_card.title' | t }}</h1>
+      <p class="big-pr">{{ gift_card.initial_value | money }}</p>
+      {%- if gift_card.enabled == false or gift_card.expired -%}<p class="err">{{ 'gift_card.expired' | t }}</p>{%- elsif gift_card.balance != gift_card.initial_value -%}<p>{{ 'gift_card.left' | t }}: {{ gift_card.balance | money }}</p>{%- endif -%}
+      <div id="qr"></div>
+      <input class="fld" type="text" readonly value="{{ gift_card.code | format_code }}" aria-label="{{ 'gift_card.code' | t }}" style="text-align: center; font-size: 22px">
+      <a class="btn" href="{{ shop.url }}">{{ 'cart.start' | t }}</a>{%- if gift_card.pass_url -%}<a href="{{ gift_card.pass_url }}">{{ 'gift_card.wallet' | t }}</a>{%- endif -%}</main>
+    <script>window.addEventListener('load', function () { new QRCode(document.getElementById('qr'), { text: {{ gift_card.qr_identifier | json }}, width: 130, height: 130 }); });</script>
+  </body>
+</html>

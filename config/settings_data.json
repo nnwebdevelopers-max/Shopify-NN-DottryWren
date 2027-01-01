@@ -1,0 +1,1209 @@
+{
+  "current": {
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#0B3437",
+          "deep": "#B5105F",
+          "primary": "#FF8AC5",
+          "secondary": "#7FE3D9",
+          "tint": "#FFE3F0",
+          "tint_2": "#FFD3E8",
+          "tint_3": "#C9F2EC",
+          "soft": "#FFE9B0",
+          "cream": "#FFF1E3",
+          "coral": "#FF6B57",
+          "gold": "#FFCB47"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#16324F",
+          "deep": "#B83A0E",
+          "primary": "#FFD23F",
+          "secondary": "#8ECDF5",
+          "tint": "#FFF4CC",
+          "tint_2": "#FFE993",
+          "tint_3": "#D6EDFC",
+          "soft": "#FFDCC7",
+          "cream": "#F1F6FA",
+          "coral": "#FF7A4D",
+          "gold": "#FFB627"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#173B2A",
+          "deep": "#2B6B30",
+          "primary": "#A9D96C",
+          "secondary": "#FFB3A7",
+          "tint": "#EAF6DA",
+          "tint_2": "#D3EDB4",
+          "tint_3": "#FFE1DB",
+          "soft": "#FFEFB0",
+          "cream": "#F4F6EA",
+          "coral": "#F2705A",
+          "gold": "#F7C948"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#2A1F4F",
+          "deep": "#6B3FC4",
+          "primary": "#C3A6FF",
+          "secondary": "#FFD166",
+          "tint": "#EFE7FF",
+          "tint_2": "#DDCBFF",
+          "tint_3": "#FFEFC4",
+          "soft": "#C9F0E1",
+          "cream": "#FBF3F8",
+          "coral": "#FF7F73",
+          "gold": "#FFC145"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#0D2C54",
+          "deep": "#0F5FB8",
+          "primary": "#7CC4FF",
+          "secondary": "#FFB09C",
+          "tint": "#E0F1FF",
+          "tint_2": "#BFE1FF",
+          "tint_3": "#FFE0D8",
+          "soft": "#FFEDB3",
+          "cream": "#F4F6F7",
+          "coral": "#FF7560",
+          "gold": "#FFCB47"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#43151C",
+          "deep": "#BE2420",
+          "primary": "#FF9C8A",
+          "secondary": "#FFCF5C",
+          "tint": "#FFE6E0",
+          "tint_2": "#FFCFC5",
+          "tint_3": "#FFF0C8",
+          "soft": "#CDEBF2",
+          "cream": "#FFF5ED",
+          "coral": "#EE5340",
+          "gold": "#FFBE3D"
+        }
+      },
+      "scheme-7": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#0F3324",
+          "deep": "#B3161B",
+          "primary": "#F5A7A3",
+          "secondary": "#96D3AE",
+          "tint": "#FDE6E4",
+          "tint_2": "#F9CFCC",
+          "tint_3": "#D5EFDE",
+          "soft": "#FBE7B2",
+          "cream": "#F7F4EA",
+          "coral": "#E2483D",
+          "gold": "#EFBF4A"
+        }
+      },
+      "scheme-8": {
+        "settings": {
+          "background": "#FFFFFF",
+          "ink": "#1C1C21",
+          "deep": "#53535F",
+          "primary": "#CBCBD3",
+          "secondary": "#F2C94C",
+          "tint": "#F1F1F4",
+          "tint_2": "#E1E1E7",
+          "tint_3": "#FBEFC6",
+          "soft": "#DCE9F2",
+          "cream": "#F8F8F8",
+          "coral": "#E8795C",
+          "gold": "#F2C94C"
+        }
+      }
+    },
+    "color_scheme": "scheme-1",
+    "show_color_bar": true,
+    "wishlist_page": "wishlist",
+    "compare_page": "compare",
+    "contact_page": "contact-us",
+    "gift_wrap": "gift-wrap",
+    "social_instagram": "https://www.instagram.com/",
+    "social_facebook": "https://www.facebook.com/",
+    "social_pinterest": "https://www.pinterest.com/"
+  },
+  "presets": {
+    "Bubblegum": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-1"
+    },
+    "Lemonade": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-2"
+    },
+    "Garden": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-3"
+    },
+    "Lavender": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-4"
+    },
+    "Seaside": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-5"
+    },
+    "Poppy": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-6"
+    },
+    "Holly": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-7"
+    },
+    "Inkwell": {
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0B3437",
+            "deep": "#B5105F",
+            "primary": "#FF8AC5",
+            "secondary": "#7FE3D9",
+            "tint": "#FFE3F0",
+            "tint_2": "#FFD3E8",
+            "tint_3": "#C9F2EC",
+            "soft": "#FFE9B0",
+            "cream": "#FFF1E3",
+            "coral": "#FF6B57",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#16324F",
+            "deep": "#B83A0E",
+            "primary": "#FFD23F",
+            "secondary": "#8ECDF5",
+            "tint": "#FFF4CC",
+            "tint_2": "#FFE993",
+            "tint_3": "#D6EDFC",
+            "soft": "#FFDCC7",
+            "cream": "#F1F6FA",
+            "coral": "#FF7A4D",
+            "gold": "#FFB627"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#173B2A",
+            "deep": "#2B6B30",
+            "primary": "#A9D96C",
+            "secondary": "#FFB3A7",
+            "tint": "#EAF6DA",
+            "tint_2": "#D3EDB4",
+            "tint_3": "#FFE1DB",
+            "soft": "#FFEFB0",
+            "cream": "#F4F6EA",
+            "coral": "#F2705A",
+            "gold": "#F7C948"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#2A1F4F",
+            "deep": "#6B3FC4",
+            "primary": "#C3A6FF",
+            "secondary": "#FFD166",
+            "tint": "#EFE7FF",
+            "tint_2": "#DDCBFF",
+            "tint_3": "#FFEFC4",
+            "soft": "#C9F0E1",
+            "cream": "#FBF3F8",
+            "coral": "#FF7F73",
+            "gold": "#FFC145"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0D2C54",
+            "deep": "#0F5FB8",
+            "primary": "#7CC4FF",
+            "secondary": "#FFB09C",
+            "tint": "#E0F1FF",
+            "tint_2": "#BFE1FF",
+            "tint_3": "#FFE0D8",
+            "soft": "#FFEDB3",
+            "cream": "#F4F6F7",
+            "coral": "#FF7560",
+            "gold": "#FFCB47"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#43151C",
+            "deep": "#BE2420",
+            "primary": "#FF9C8A",
+            "secondary": "#FFCF5C",
+            "tint": "#FFE6E0",
+            "tint_2": "#FFCFC5",
+            "tint_3": "#FFF0C8",
+            "soft": "#CDEBF2",
+            "cream": "#FFF5ED",
+            "coral": "#EE5340",
+            "gold": "#FFBE3D"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#0F3324",
+            "deep": "#B3161B",
+            "primary": "#F5A7A3",
+            "secondary": "#96D3AE",
+            "tint": "#FDE6E4",
+            "tint_2": "#F9CFCC",
+            "tint_3": "#D5EFDE",
+            "soft": "#FBE7B2",
+            "cream": "#F7F4EA",
+            "coral": "#E2483D",
+            "gold": "#EFBF4A"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#FFFFFF",
+            "ink": "#1C1C21",
+            "deep": "#53535F",
+            "primary": "#CBCBD3",
+            "secondary": "#F2C94C",
+            "tint": "#F1F1F4",
+            "tint_2": "#E1E1E7",
+            "tint_3": "#FBEFC6",
+            "soft": "#DCE9F2",
+            "cream": "#F8F8F8",
+            "coral": "#E8795C",
+            "gold": "#F2C94C"
+          }
+        }
+      },
+      "color_scheme": "scheme-8"
+    }
+  }
+}

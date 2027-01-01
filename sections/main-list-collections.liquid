@@ -1,0 +1,82 @@
+<div data-quilt>
+<div class="cotop"><div class="pad"><div>{%- assign title = 'general.collections' | t -%}{% render 'breadcrumbs', title: title %}<h1>{{ title }}</h1><p>{{ section.settings.text }}</p></div>
+  <form class="search cfind" role="search" data-find-form><input type="search" aria-label="{{ 'collections.find' | t }}" placeholder="{{ 'collections.find' | t }}" data-find><button type="submit" aria-label="{{ 'collections.find' | t }}">{% render 'icon', name: 'search' %}</button></form></div></div>
+<section class="pad" style="padding-top: 26px; padding-bottom: clamp(56px, 6vw, 88px)">
+  {%- liquid
+    assign groups = ''
+    for block in section.blocks
+      for c in block.settings.collections
+        assign groups = groups | append: '|' | append: c.handle | append: ':' | append: forloop.parentloop.index | append: '|'
+      endfor
+    endfor
+  -%}
+  {%- if section.blocks.size > 0 -%}
+    <div class="cgr" role="group" aria-label="{{ 'collections.show' | t }}"><button type="button" class="chip on" aria-pressed="true" data-group-pick="all">{{ 'collections.everything' | t }}</button>
+      {%- for block in section.blocks -%}<button type="button" class="chip" aria-pressed="false" data-group-pick="{{ forloop.index }}" {{ block.shopify_attributes }}>{{ block.settings.name }} <span>{{ block.settings.collections.size }}</span></button>{%- endfor -%}</div>
+  {%- endif -%}
+  <div class="tbar ctb"><p class="cnt" aria-live="polite" data-found data-one="{{ 'collections.count_one' | t }}" data-many="{{ 'collections.count_many' | t }}"></p>
+    <span class="vbs"><button type="button" class="vb on" aria-pressed="true" data-cview="quilt" aria-label="{{ 'collections.quilt' | t }}">{% render 'icon', name: 'grid', size: 20 %}</button><button type="button" class="vb" aria-pressed="false" data-cview="index" aria-label="{{ 'collections.index' | t }}">{% render 'icon', name: 'lines', size: 20 %}</button></span>
+    <label class="sort">{{ 'collection.sort' | t }} <select data-csort><option value="featured">{{ 'collections.featured' | t }}</option><option value="az">{{ 'collections.az' | t }}</option><option value="za">{{ 'collections.za' | t }}</option><option value="most">{{ 'collections.most' | t }}</option></select></label></div>
+  {%- assign tones = '2,1,4,6,3,2,5,1,4,3,6,1,3,2,4' | split: ',' -%}
+  {%- paginate collections by 250 -%}
+  <div class="qlt" data-patches>
+    <a class="ptc pbig" href="{{ routes.all_products_collection_url }}" data-whole><span class="pic">{%- for p in collections.all.products limit: 3 -%}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'eager', sizes: '300px', alt: '' }}{%- endfor -%}</span><span class="lab"><strong>{{ 'collections.all_products' | t }}</strong><span>{{ 'collection.styles' | t: count: collections.all.all_products_count }}</span></span></a>
+    {%- assign shown = 0 -%}
+    {%- for collection in collections -%}
+      {%- if collection.handle == 'all' or collection.handle == 'frontpage' or collection.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- assign i = shown | modulo: 15 -%}{%- assign shown = shown | plus: 1 -%}
+      {%- assign mine = '' -%}{%- for block in section.blocks -%}{%- assign key = '|' | append: collection.handle | append: ':' | append: forloop.index | append: '|' -%}{%- if groups contains key -%}{%- assign mine = mine | append: forloop.index | append: ' ' -%}{%- endif -%}{%- endfor -%}
+      <a class="ptc" href="{{ collection.url }}" data-patch data-name="{{ collection.title | escape }}" data-n="{{ collection.all_products_count }}" data-groups="{{ mine | strip }}" data-text="{{ collection.description | strip_html | truncatewords: 9 | escape }}">{% render 'collection-pic', collection: collection, tone: tones[i], sizes: '260px' %}
+        {%- if collection == section.settings.new_collection -%}<span class="flag">{{ 'collections.new_in' | t }}</span>{%- elsif collection == section.settings.sale_collection -%}<span class="flag">{{ 'product.on_sale' | t }}</span>{%- endif -%}
+        <span class="lab"><strong>{{ collection.title }}</strong><span>{{ 'collection.styles' | t: count: collection.all_products_count }}</span></span></a>
+    {%- endfor -%}
+  </div>
+  {%- endpaginate -%}
+  <div class="abc" data-index hidden></div>
+  <p class="none" data-none hidden>{{ 'collections.none' | t }} <button type="button" class="lk" data-find-reset>{{ 'collections.reset' | t }}</button></p>
+</section>
+</div>
+{% schema %}
+{
+  "name": "All collections",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Pick a patch to start shopping."
+    },
+    {
+      "type": "collection",
+      "id": "new_collection",
+      "label": "Marked as New in"
+    },
+    {
+      "type": "collection",
+      "id": "sale_collection",
+      "label": "Marked as On sale"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "By product"
+        },
+        {
+          "type": "collection_list",
+          "id": "collections",
+          "label": "Collections",
+          "limit": 50
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

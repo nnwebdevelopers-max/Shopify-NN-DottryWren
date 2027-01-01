@@ -1,0 +1,32 @@
+{%- comment -%} Inside of an open menu. link, style: dropdown, columns, pictures, tabs or promo, card: header block {%- endcomment -%}
+{%- case style -%}
+  {%- when 'columns' -%}
+    <div class="mcols">
+      {%- for child in link.links -%}
+        <div><h3><a href="{{ child.url }}">{{ child.title }}</a></h3>
+          {%- if child.links.size > 0 -%}<ul>{%- for grand in child.links -%}<li><a href="{{ grand.url }}">{{ grand.title }}</a></li>{%- endfor -%}</ul>{%- endif -%}</div>
+      {%- endfor -%}
+    </div>
+  {%- when 'pictures' -%}
+    <div class="mpics">
+      {%- for child in link.links -%}{%- assign tone = forloop.index0 | modulo: 4 | plus: 1 -%}{% render 'menu-pic', link: child, tone: tone %}{%- endfor -%}
+    </div>
+  {%- when 'tabs' -%}
+    <div class="mtabs" data-tabs>
+      <div class="mtabl" role="tablist" aria-orientation="vertical">
+        {%- for child in link.links -%}<button type="button" role="tab" id="tab-{{ link.handle }}-{{ forloop.index }}" aria-controls="pane-{{ link.handle }}-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ child.title }}</button>{%- endfor -%}
+      </div>
+      {%- for child in link.links -%}
+        <div class="mpics" role="tabpanel" id="pane-{{ link.handle }}-{{ forloop.index }}" aria-labelledby="tab-{{ link.handle }}-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+          {%- for grand in child.links -%}{%- assign tone = forloop.index0 | modulo: 4 | plus: 1 -%}{% render 'menu-pic', link: grand, tone: tone %}{%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- when 'promo' -%}
+    <div class="mprom">
+      <ul>{%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endfor -%}</ul>
+      <a class="pcard" href="{{ card.settings.link | default: link.url }}"><span><strong>{{ card.settings.heading }}</strong>{{ card.settings.text }}</span><span class="pv2">{% render 'picture', image: card.settings.image, scene: 'shop', sizes: '420px', loading: 'lazy' %}</span></a>
+    </div>
+  {%- else -%}
+    {%- for child in link.links -%}<a href="{{ child.url }}">{{ child.title }}</a>{%- endfor -%}
+{%- endcase -%}

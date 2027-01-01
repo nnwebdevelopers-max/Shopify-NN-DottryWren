@@ -1,0 +1,35 @@
+<article>
+  <div class="pad tb">{% render 'breadcrumbs', title: article.title, parent: blog.title, parent_url: blog.url %}<h1>{{ article.title }}</h1><p>{% if section.settings.show_author %}{{ article.author }}, {% endif %}{{ article.published_at | time_tag: format: 'date' }}</p></div>
+  <section class="pad sec">
+    {%- if article.image != blank -%}<div class="artv">{% render 'picture', image: article.image, sizes: '(min-width: 1020px) 980px, 100vw', loading: 'eager' %}</div>{%- endif -%}
+    <div class="prose"><div class="rte">{{ article.content }}</div>
+      <p style="margin-top: 30px; display: flex; gap: 20px; flex-wrap: wrap">{% if blog.previous_article %}<a href="{{ blog.previous_article }}">{{ 'blog.previous' | t }}</a>{% endif %}{% if blog.next_article %}<a href="{{ blog.next_article }}">{{ 'blog.next' | t }}</a>{% endif %}</p>
+      {%- if blog.comments_enabled? -%}
+        <h2 id="comments">{{ 'blog.comments' | t }} ({{ article.comments_count }})</h2>
+        {%- paginate article.comments by 20 -%}{%- for comment in article.comments -%}<div class="cmt"><strong>{{ comment.author }}</strong> <span class="sku">{{ comment.created_at | time_tag: format: 'date' }}</span><div>{{ comment.content }}</div></div>{%- endfor -%}{% render 'pagination', paginate: paginate %}{%- endpaginate -%}
+        {%- form 'new_comment', article, class: 'frm' -%}
+          <h2>{{ 'blog.leave' | t }}</h2>
+          {%- if form.posted_successfully? -%}<p class="okm" role="status">{% if blog.moderated? %}{{ 'blog.waiting' | t }}{% else %}{{ 'blog.posted' | t }}{% endif %}</p>{%- endif -%}
+          {%- if form.errors -%}<div class="err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <div class="fr2"><label><span class="lg">{{ 'contact.name' | t }}</span><input class="fld" type="text" name="comment[author]" required autocomplete="name" value="{{ form.author | escape }}"></label><label><span class="lg">{{ 'contact.email' | t }}</span><input class="fld" type="email" name="comment[email]" required autocomplete="email" value="{{ form.email | escape }}"></label></div>
+          <label><span class="lg">{{ 'blog.comment' | t }}</span><textarea class="fld" rows="5" name="comment[body]" required>{{ form.body | escape }}</textarea></label>
+          <button type="submit" class="btn">{{ 'blog.send' | t }}</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+  </section>
+</article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{
+  "name": "Journal post",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

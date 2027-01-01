@@ -1,0 +1,5 @@
+{%- comment -%} A collection picture on its colored patch. collection, tone, sizes, loading {%- endcomment -%}
+{%- assign image = collection.image | default: collection.products.first.featured_image -%}
+<span class="pic g{{ tone | default: 1 }}">
+  {%- if image != blank -%}{{ image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: sizes, widths: '180,360,540,720,1000', alt: '' }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag }}{%- endif -%}
+</span>

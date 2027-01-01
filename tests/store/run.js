@@ -1,0 +1,110 @@
+/* Checks the running local site: every page at four widths, then the shopping features.
+   Start "shopify theme dev" first. Needs puppeteer-core and Chrome (set PUPPETEER and CHROME to change where they are). */
+const os = require('os'), path = require('path'), fs = require('fs');
+const puppeteer = require(process.env.PUPPETEER || 'G:/claude/dotty-wren-tools/node_modules/puppeteer-core');
+const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const BASE = process.env.SITE || 'http://127.0.0.1:9292';
+const SHOTS = process.env.SHOTS;
+const only = process.argv[2] && process.argv[2].split(',');
+const PAGES = {
+  home: '/', category: '/collections/all', product: '/products/harbor-tote', cart: '/cart', collections: '/collections', search: '/search?q=mug&type=product',
+  journal: '/blogs/journal', about: '/pages/our-story', contact: '/pages/contact-us', faq: '/pages/questions', personalizing: '/pages/personalizing',
+  wishlist: '/pages/wishlist', compare: '/pages/compare', shipping: '/pages/shipping-returns', missing: '/no-such-page',
+};
+const WIDTHS = [360, 768, 1024, 1440];
+const results = [];
+const note = (name, ok, more = '') => results.push({ name, ok: !!ok, more });
+
+async function browser(n) {
+  const dir = path.join(process.env.PROFILES || os.tmpdir(), `dw-test-${process.pid}-${n}`);
+  const b = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: dir });
+  return { b, end: async () => { await b.close(); fs.rmSync(dir, { recursive: true, force: true }); } };
+}
+
+async function layout(names, n) {
+  const { b, end } = await browser(n);
+  const p = await b.newPage();
+  let errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  for (const name of names) {
+    errors = [];
+    await p.setViewport({ width: WIDTHS[0], height: 800 });
+    try { await p.goto(BASE + PAGES[name], { waitUntil: 'load', timeout: 40000 }); } catch (e) { note(`${name} loads`, false, e.message); continue; }
+    await new Promise((r) => setTimeout(r, 900));
+    for (const w of WIDTHS) {
+      await p.setViewport({ width: w, height: 900 });
+      await new Promise((r) => setTimeout(r, 200));
+      const bad = await p.evaluate(async () => {
+        document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; });
+        await Promise.race([Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; }))), new Promise((r) => setTimeout(r, 4000))]);
+        const out = [], W = document.documentElement.clientWidth;
+        if (document.documentElement.scrollWidth > W + 1) {
+          const el = [...document.querySelectorAll('main *, header *, footer *')].filter((e) => e.getBoundingClientRect().right > W + 1 && !e.closest('.rail, .quilt, .stg, .cmpw, .cgr, .heads, .thx, dialog, .pills')).slice(0, 3).map((e) => e.nodeName + '.' + e.className);
+          out.push(`wider than the screen: ${document.documentElement.scrollWidth} ${el}`);
+        }
+        const text = document.body.innerText;
+        const m = text.match(/Liquid (error|syntax)[^\n]*|translation missing[^\n]*/i);
+        if (m) out.push(m[0]);
+        document.querySelectorAll('main img').forEach((i) => { if (i.complete && !i.naturalWidth && i.currentSrc) out.push('broken picture ' + i.currentSrc.slice(0, 80)); });
+        if (document.querySelectorAll('h1').length !== 1) out.push('h1 count ' + document.querySelectorAll('h1').length);
+        const icons = [...document.querySelectorAll('.head .util, .head .logo, .head .mbtn')].filter((e) => e.offsetWidth).map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
+        if (Math.max(...icons) - Math.min(...icons) > 8) out.push('header icons are on two rows');
+        return out;
+      });
+      note(`${name} at ${w}`, !bad.length, bad.join('; '));
+      if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}-${w}.jpg`, type: 'jpeg', quality: 60, fullPage: true });
+    }
+    note(`${name} has no script errors`, !errors.length, errors.join('; '));
+  }
+  await end();
+}
+
+async function shopping(n) {
+  const { b, end } = await browser(n);
+  const p = await b.newPage();
+  await p.setViewport({ width: 1280, height: 900 });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const until = (fn, ...a) => p.waitForFunction(fn, { timeout: 12000 }, ...a).then(() => true, () => false);
+  const go = (u) => p.goto(BASE + u, { waitUntil: 'load', timeout: 40000 });
+  const click = (s) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) throw new Error('not found: ' + q); e.click(); }, s);
+  const count = () => p.evaluate(() => fetch('/cart.js').then((r) => r.json()).then((c) => c.items.reduce((t, i) => t + (i.handle === 'gift-wrap' ? 0 : i.quantity), 0)));
+  const step = async (name, fn) => { try { const r = await fn(); note(name, r !== false, r === false ? 'did not happen' : ''); } catch (e) { note(name, false, e.message.split('\n')[0]); } };
+
+  await go('/products/harbor-tote');
+  await step('typing a name shows it on the picture', async () => { await p.type('[data-name]', 'Maya'); return p.$eval('.sl.on [data-name-art] text', (t) => t.textContent === 'Maya'); });
+  await step('sliding the gallery picks that color', async () => { const now = () => p.$eval('[data-option-now]', (x) => x.textContent); const a = await now(); await click('.ctl [data-pic="1"]'); await wait(200); return (await now()) !== a; });
+  await step('add to cart opens the side cart', async () => { await click('.mainbuy [data-add]'); return until(() => document.querySelector('#cart-drawer').open && document.querySelector('#cart-drawer [data-line]')); });
+  await step('the name is saved with the item', () => p.$eval('#cart-drawer .line', (l) => l.innerText.includes('Maya')));
+  await go('/collections/all');
+  await step('quick view adds a product with options', async () => { await click('[data-quick-view]'); if (!(await until(() => document.querySelector('#quick-view').open && document.querySelector('#quick-view form')))) return false; const before = await count(); await click('#quick-view [data-add]'); await until(() => document.querySelector('#cart-drawer').open); return (await count()) > before; });
+  await step('category list view', async () => { await p.evaluate(() => document.querySelector('#cart-drawer').close()); await click('[data-view="list"]'); const ok = await p.$eval('[data-tiles]', (t) => t.classList.contains('lst')); await click('[data-view="grid"]'); return ok; });
+  await step('sorting changes the order', async () => { await p.select('[data-sort]', 'price-ascending'); return until(() => location.search.includes('price-ascending') && !document.querySelector('.loading')); });
+  await step('a filter narrows the list', async () => { const a = await p.$eval('.tbar .cnt', (x) => x.textContent); await click('[data-filters] input[type=checkbox]:not(:disabled)'); return until((t) => !document.querySelector('.loading') && document.querySelector('.acts') && document.querySelector('.tbar .cnt').textContent !== t, a); });
+  await step('compare panel stays closed until opened, then lists products', async () => { const shut = await p.evaluate(() => !document.querySelector('#compare').open); await p.evaluate(() => [...document.querySelectorAll('.tiles [data-compare]')].slice(0, 2).forEach((x) => x.click())); return shut && (await p.$$eval('[data-compare-list] li', (l) => l.length)) === 2; });
+  await step('wishlist saves a product', async () => { await click('.tiles [data-wish]'); await go('/pages/wishlist'); return until(() => document.querySelectorAll('[data-wish-list] > *').length === 1); });
+  await step('compare page shows both', async () => { await go('/pages/compare'); return until(() => document.querySelectorAll('.cmpc').length === 2); });
+  await go('/cart');
+  const P = '[data-cart-page] ';
+  await step('select all and raise quantity', async () => { const a = await count(); await click(P + '[data-select-all]'); await click(P + '[data-cart-do="more"]'); await wait(300); await until(() => !document.querySelector('.busy')); return (await count()) > a; });
+  await step('gift wrap adds its price', async () => { await click(P + '[data-cart-do="wrap"]'); return until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] .wr')); });
+  await step('unwrap removes its price', async () => { await click(P + '[data-wrap-all]'); return until(() => !document.querySelector('.busy') && !document.querySelector('[data-cart-page] .wr')); });
+  await step('save for later and move back', async () => { const a = await count(); await click(P + '[data-line-do="save"]'); if (!(await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] [data-saved-back]')))) return false; const less = (await count()) < a; await click(P + '[data-saved-back]'); await wait(300); await until(() => !document.querySelector('.busy')); return less && (await count()) === a; });
+  await step('delete all, then undo', async () => { const a = await count(); await click(P + '[data-cart-do="clear"]'); await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] .cart-empty')); const none = (await count()) === 0; await click('.toast .un'); await wait(300); await until(() => !document.querySelector('.busy') && document.querySelector('[data-cart-page] [data-line]')); return none && (await count()) === a; });
+  await step('search suggests products', async () => { await p.type('header [name=q]', 'mug'); return until(() => document.querySelector('header [data-search-results] a .pic')); });
+  await step('find a collection', async () => { await go('/collections'); await p.type('[data-find]', 'cap'); return p.evaluate(() => { const n = [...document.querySelectorAll('[data-patch]')].filter((x) => !x.hidden).length; return n > 0 && n < 6; }); });
+  await step('color scheme changes and is kept', async () => { await click('[data-scheme-pick="s-scheme-3"]'); await go('/'); return p.evaluate(() => document.body.classList.contains('s-scheme-3')); });
+  await p.evaluate(() => fetch('/cart/clear.js', { method: 'POST' }));
+  await end();
+}
+
+(async () => {
+  if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  const names = Object.keys(PAGES).filter((x) => !only || only.includes(x));
+  const jobs = [0, 1, 2].map((i) => layout(names.filter((_, k) => k % 3 === i), i));
+  if (!only || only.includes('shopping')) jobs.push(shopping(3));
+  await Promise.all(jobs.map((j) => j.catch((e) => note('run', false, e.message))));
+  const bad = results.filter((r) => !r.ok);
+  bad.forEach((r) => console.log('FAIL', r.name, '-', r.more));
+  console.log(`${results.length - bad.length} passed, ${bad.length} failed`);
+  process.exitCode = bad.length ? 1 : 0;
+})();

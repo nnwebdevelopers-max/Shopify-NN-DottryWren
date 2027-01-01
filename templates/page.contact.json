@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "title": {
+      "type": "page-title"
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "show_order": true,
+        "heading": "Talk to a person",
+        "product": "note-card-set"
+      }
+    }
+  },
+  "order": [
+    "title",
+    "form"
+  ]
+}

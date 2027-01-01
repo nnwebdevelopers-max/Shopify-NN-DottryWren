@@ -1,0 +1,26 @@
+{%- comment -%}
+  Filters, sorting and a page of products. Shared by collections and search.
+  results: collection or search, per_page, base_url, sort_by, default_sort, show_filters
+{%- endcomment -%}
+{%- liquid
+  assign active = 0
+  for filter in results.filters
+    assign active = active | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active = active | plus: 1
+      endif
+    endif
+  endfor
+  if results.performed
+    assign total = results.results_count
+  else
+    assign total = results.products_count
+  endif
+  assign has_filters = false
+  if show_filters and results.filters.size > 0
+    assign has_filters = true
+  endif
+-%}
+{%- if results.performed -%}{%- paginate search.results by per_page -%}{% render 'listing-body', items: search.results, paginate: paginate, results: results, total: total, active: active, has_filters: has_filters, base_url: base_url, sort_by: sort_by, default_sort: default_sort, per_page: per_page %}{%- endpaginate -%}
+{%- else -%}{%- paginate collection.products by per_page -%}{% render 'listing-body', items: collection.products, paginate: paginate, results: results, total: total, active: active, has_filters: has_filters, base_url: base_url, sort_by: sort_by, default_sort: default_sort, per_page: per_page %}{%- endpaginate -%}{%- endif -%}

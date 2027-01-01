@@ -1,0 +1,8 @@
+{%- if settings.free_shipping != blank and cart.item_count > 0 -%}
+  {%- liquid
+    assign goal = settings.free_shipping | times: 100
+    assign left = goal | minus: cart.total_price
+    assign done = cart.total_price | times: 100 | divided_by: goal | at_most: 100
+  -%}
+  <div class="ship"><strong>{% if left > 0 %}{{ left | money }} {{ 'cart.to_free' | t }}{% else %}{{ 'cart.free' | t }}{% endif %}</strong><div class="bar2"><i style="width: {{ done }}%"></i></div></div>
+{%- endif -%}

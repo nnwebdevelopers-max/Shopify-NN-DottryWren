@@ -1,0 +1,33 @@
+{%- comment -%} Fonts, and one set of color variables for each color scheme that is needed. {%- endcomment -%}
+{%- assign bold = settings.body_font | font_modify: 'weight', '600' -%}
+{%- assign bolder = settings.body_font | font_modify: 'weight', '700' -%}
+{%- style -%}
+  {{ settings.heading_font | font_face: font_display: 'swap' }}
+  {{ settings.body_font | font_face: font_display: 'swap' }}
+  {{ bold | font_face: font_display: 'swap' }}
+  {{ bolder | font_face: font_display: 'swap' }}
+  {{ settings.script_font | font_face: font_display: 'swap' }}
+  :root {
+    --fh: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    --fb: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
+    --fs: {{ settings.script_font.family }}, {{ settings.script_font.fallback_families }};
+  }
+  {% for scheme in settings.color_schemes -%}
+    {%- if settings.show_color_bar or scheme.id == settings.color_scheme.id or request.design_mode -%}
+      .s-{{ scheme.id }} {
+        --bg: {{ scheme.settings.background }};
+        --ink: {{ scheme.settings.ink }};
+        --deep: {{ scheme.settings.deep }};
+        --pri: {{ scheme.settings.primary }};
+        --sec: {{ scheme.settings.secondary }};
+        --pT: {{ scheme.settings.tint }};
+        --pT2: {{ scheme.settings.tint_2 }};
+        --sT: {{ scheme.settings.tint_3 }};
+        --but: {{ scheme.settings.soft }};
+        --cream: {{ scheme.settings.cream }};
+        --cor: {{ scheme.settings.coral }};
+        --gold: {{ scheme.settings.gold }};
+      }
+    {%- endif -%}
+  {%- endfor %}
+{%- endstyle -%}

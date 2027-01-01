@@ -1,0 +1,6 @@
+{%- comment -%} A chosen picture, or a built-in drawing if there is none. image, scene, sizes, loading {%- endcomment -%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 2000 | image_tag: class: 'scene-img', loading: loading, sizes: sizes, widths: '400,800,1200,1600,2000', alt: image.alt }}
+{%- else -%}
+  {% render 'scene', name: scene %}
+{%- endif -%}

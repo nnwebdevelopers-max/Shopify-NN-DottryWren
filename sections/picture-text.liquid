@@ -1,0 +1,91 @@
+<section class="pad sec">
+  {%- for block in section.blocks -%}
+    <div class="split{% if block.settings.flip %} rev{% endif %}" {{ block.shopify_attributes }}><div class="sv">{% render 'picture', image: block.settings.image, scene: block.settings.scene, sizes: '(min-width: 760px) 55vw, 100vw', loading: 'lazy' %}</div><div><h2>{{ block.settings.heading }}</h2><div class="rte" style="margin: 16px 0">{{ block.settings.text }}</div>{% if block.settings.button != blank %}<a class="btn" href="{{ block.settings.link }}">{{ block.settings.button }}</a>{% endif %}</div></div>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "Picture with text",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Picture",
+          "info": "1400 x 880 pixels"
+        },
+        {
+          "type": "select",
+          "id": "scene",
+          "label": "Drawing used without a picture",
+          "options": [
+            {
+              "value": "shop",
+              "label": "Shop front"
+            },
+            {
+              "value": "hoop",
+              "label": "Sewing hoop"
+            },
+            {
+              "value": "kitchen",
+              "label": "Kitchen shelf"
+            },
+            {
+              "value": "holiday",
+              "label": "Stockings"
+            },
+            {
+              "value": "hero",
+              "label": "Coat hooks"
+            }
+          ],
+          "default": "shop"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "A small shop with a big alphabet"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "flip",
+          "label": "Picture on the right",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Picture with text",
+      "blocks": [
+        {
+          "type": "row"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

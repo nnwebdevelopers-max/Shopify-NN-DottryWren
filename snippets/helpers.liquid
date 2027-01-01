@@ -1,0 +1,78 @@
+{%- comment -%} Things that float over every page, and the data the script needs. {%- endcomment -%}
+<div class="float">
+  {%- if settings.show_text_size -%}
+    <button type="button" class="btn" data-big style="width: 52px; padding: 0; align-self: flex-end; background: var(--deep)" aria-pressed="false" aria-label="{{ 'helpers.larger_text' | t }}">{% render 'icon', name: 'text', size: 24 %}</button>
+  {%- endif -%}
+  {%- if settings.show_contact_button and settings.contact_page != blank -%}
+    <a class="btn" href="{{ settings.contact_page.url }}" style="box-shadow: 0 0 0 2px #fff" aria-label="{{ 'helpers.contact' | t }}">{% render 'icon', name: 'chat' %}<span class="ct">{{ 'helpers.chat' | t }}</span></a>
+  {%- endif -%}
+</div>
+{%- if settings.show_compare -%}
+  <button type="button" class="cdock" data-open="compare" aria-label="{{ 'compare.open' | t }}">{% render 'icon', name: 'compare', size: 24 %}<span>{{ 'compare.title' | t }}</span><span class="n" data-count="compare">0</span></button>
+  <dialog class="cpan" id="compare" aria-label="{{ 'compare.title' | t }}">
+    <div class="dh"><h2>{{ 'compare.title' | t }}</h2><button type="button" class="rx" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 18 %}</button></div>
+    <ul data-compare-list></ul>
+    <p class="none" style="padding: 20px 18px" data-compare-none>{{ 'compare.empty' | t }}</p>
+    <div class="df">
+      {%- if settings.compare_page != blank -%}<a class="btn" href="{{ settings.compare_page.url }}" data-compare-go>{{ 'compare.go' | t }}</a>{%- endif -%}
+      <button type="button" class="lk" data-compare-clear>{{ 'compare.clear' | t }}</button>
+    </div>
+  </dialog>
+{%- endif -%}
+<dialog class="qv" id="quick-view" aria-label="{{ 'product.quick_view' | t }}"><div data-quick></div></dialog>
+<div data-toast-at></div>
+{%- if settings.show_color_bar -%}
+  {%- assign names = settings.scheme_names | split: ',' -%}
+  <div class="pk" role="group" aria-label="{{ 'helpers.colors' | t }}" data-palette>
+    <button type="button" class="pkt" aria-expanded="true" data-palette-flip>{% render 'icon', name: 'palette' %}{{ 'helpers.colors_short' | t }}</button>
+    <div class="pks">
+      {%- for scheme in settings.color_schemes -%}
+        {%- assign i = forloop.index0 -%}
+        {%- assign label = names[i] | strip | default: scheme.id -%}
+        <button type="button" class="psw w0{% if scheme.id == settings.color_scheme.id %} on{% endif %}" data-scheme-pick="s-{{ scheme.id }}" aria-label="{{ label | escape }}" title="{{ label | escape }}" aria-pressed="{% if scheme.id == settings.color_scheme.id %}true{% else %}false{% endif %}" style="--w1: {{ scheme.settings.deep }}; --w2: {{ scheme.settings.primary }}; --w3: {{ scheme.settings.secondary }}"><i></i></button>
+      {%- endfor -%}
+      <span class="pkn" aria-live="polite" data-palette-name></span>
+    </div>
+  </div>
+{%- endif -%}
+<template id="dw-icons"><i data-i="close">{% render 'icon', name: 'close' %}</i></template>
+<script type="application/json" id="dw-data">
+  {
+    "root": {{ routes.root_url | json }},
+    "cartUrl": {{ routes.cart_url | json }},
+    "add": {{ routes.cart_add_url | json }},
+    "change": {{ routes.cart_change_url | json }},
+    "update": {{ routes.cart_update_url | json }},
+    "clear": {{ routes.cart_clear_url | json }},
+    "suggest": {{ routes.predictive_search_url | json }},
+    "money": {{ shop.money_format | json }},
+    "cartType": {{ settings.cart_type | json }},
+    "wrap": {{ settings.gift_wrap.selected_or_first_available_variant.id | default: 0 | json }},
+    "cart": {{ cart | json }},
+    "text": {
+      "undo": {{ 'cart.undo' | t | json }},
+      "close": {{ 'general.close' | t | json }},
+      "viewCart": {{ 'cart.view' | t | json }},
+      "added": {{ 'cart.added' | t | json }},
+      "deleted": {{ 'cart.deleted' | t | json }},
+      "emptied": {{ 'cart.emptied' | t | json }},
+      "saved": {{ 'cart.saved_done' | t | json }},
+      "moved": {{ 'cart.moved' | t | json }},
+      "error": {{ 'general.error' | t | json }},
+      "selectAll": {{ 'cart.select_all' | t | json }},
+      "selected": {{ 'cart.selected' | t | json }},
+      "wrap": {{ 'cart.wrap' | t | json }},
+      "unwrap": {{ 'cart.unwrap' | t | json }},
+      "addToCart": {{ 'product.add' | t | json }},
+      "soldOut": {{ 'product.sold_out' | t | json }},
+      "unavailable": {{ 'product.unavailable' | t | json }},
+      "inStock": {{ 'product.in_stock' | t | json }},
+      "few": {{ 'product.few_left' | t | json }},
+      "copied": {{ 'product.copied' | t | json }},
+      "compareFull": {{ 'compare.full' | t | json }},
+      "remove": {{ 'general.remove' | t | json }},
+      "delete": {{ 'cart.delete' | t | json }},
+      "moveToCart": {{ 'cart.move_to_cart' | t | json }}
+    }
+  }
+</script>

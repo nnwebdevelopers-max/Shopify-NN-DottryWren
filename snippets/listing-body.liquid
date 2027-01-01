@@ -1,0 +1,67 @@
+{%- comment -%} The part of the product list that is swapped when a filter changes. {%- endcomment -%}
+<div class="clay{% unless has_filters %} off{% endunless %}" data-list-body>
+  {%- if has_filters -%}
+    <aside class="side" aria-label="{{ 'collection.filters' | t }}">
+      <div class="sh"><h2>{{ 'collection.filters' | t }}</h2><button type="button" class="rx" data-filters-close aria-label="{{ 'collection.close_filters' | t }}">{% render 'icon', name: 'close', size: 18 %}</button></div>
+      <form data-filters action="{{ base_url }}" method="get" id="filters">
+        {%- if results.terms != blank -%}<input type="hidden" name="q" value="{{ results.terms | escape }}"><input type="hidden" name="type" value="product">{%- endif -%}
+        <div class="det">
+          {%- for filter in results.filters -%}
+            <details open data-group="{{ filter.label | handleize }}"><summary>{{ filter.label }}</summary>
+              <div class="fl">
+                {%- if filter.type == 'price_range' -%}
+                  {%- assign top = filter.range_max | divided_by: 100.0 | ceil -%}
+                  <div class="pmm">
+                    <label>{{ 'collection.from' | t }}<input class="fld" type="number" min="0" max="{{ top }}" inputmode="numeric" placeholder="0" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100.0 | round }}{% endif %}"></label>
+                    <label>{{ 'collection.to' | t }}<input class="fld" type="number" min="0" max="{{ top }}" inputmode="numeric" placeholder="{{ top }}" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100.0 | round }}{% endif %}"></label>
+                  </div>
+                {%- else -%}
+                  {%- assign is_color = false -%}
+                  {%- assign fname = filter.label | downcase -%}{%- assign colors = settings.swatch_options | downcase -%}
+                  {%- if colors contains fname -%}{%- assign is_color = true -%}{%- endif -%}
+                  {%- for value in filter.values -%}
+                    <label class="ckr{% if value.count == 0 and value.active == false %} off{% endif %}"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>{% if is_color %}<i class="dot" style="--a: {% render 'swatch', value: value.label, option_value: value %}"></i>{% endif %}<span>{{ value.label }}</span><span class="n">{{ value.count }}</span></label>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+        <noscript><button class="btn" style="margin-top: 16px">{{ 'collection.apply' | t }}</button></noscript>
+      </form>
+      <div class="sf"><button type="button" class="btn bp" data-filters-close>{{ 'collection.show_styles' | t: count: total }}</button>{% if active > 0 %}<a class="lk" href="{{ base_url }}{% if results.terms != blank %}?q={{ results.terms | url_encode }}&type=product{% endif %}" data-list-link>{{ 'collection.clear_all' | t }}</a>{% endif %}</div>
+    </aside>
+  {%- endif -%}
+  <div class="main1">
+    <div class="tbar">
+      {%- if has_filters -%}
+        <button type="button" class="chip fbd" data-filters-hide data-show="{{ 'collection.show_filters' | t }}" data-hide="{{ 'collection.hide_filters' | t }}" aria-expanded="true">{{ 'collection.hide_filters' | t }}</button>
+        <button type="button" class="chip fbm" data-filters-open>{{ 'collection.filters' | t }}{% if active > 0 %} ({{ active }}){% endif %}</button>
+      {%- endif -%}
+      <p aria-live="polite" class="cnt">{{ 'collection.styles' | t: count: total }}</p>
+      <span class="vbs"><button type="button" class="vb on" aria-pressed="true" data-view="grid" aria-label="{{ 'collection.grid' | t }}">{% render 'icon', name: 'grid', size: 20 %}</button><button type="button" class="vb" aria-pressed="false" data-view="list" aria-label="{{ 'collection.list' | t }}">{% render 'icon', name: 'list', size: 20 %}</button></span>
+      {%- if results.sort_options.size > 0 -%}
+        <label class="sort">{{ 'collection.sort' | t }} <select name="sort_by" form="filters" data-sort>{%- assign now = sort_by | default: default_sort -%}{%- for option in results.sort_options -%}<option value="{{ option.value }}"{% if option.value == now %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}</select></label>
+      {%- endif -%}
+    </div>
+    {%- if active > 0 -%}
+      <div class="acts">
+        {%- for filter in results.filters -%}
+          {%- for value in filter.active_values -%}<a class="act" href="{{ value.url_to_remove }}" data-list-link aria-label="{{ 'collection.remove_filter' | t: name: value.label }}">{{ value.label }} {% render 'icon', name: 'close', size: 14 %}</a>{%- endfor -%}
+          {%- if filter.type == 'price_range' and filter.min_value.value != nil or filter.max_value.value != nil -%}<a class="act" href="{{ filter.url_to_remove }}" data-list-link>{% if filter.min_value.value != nil %}{{ filter.min_value.value | money_without_trailing_zeros }}{% else %}{{ 0 | money_without_trailing_zeros }}{% endif %} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }} {% render 'icon', name: 'close', size: 14 %}</a>{%- endif -%}
+        {%- endfor -%}
+        <a class="lk" href="{{ base_url }}{% if results.terms != blank %}?q={{ results.terms | url_encode }}&type=product{% endif %}" data-list-link>{{ 'collection.clear_all' | t }}</a>
+      </div>
+    {%- endif -%}
+    {%- if items.size == 0 -%}
+      <p class="none">{{ 'collection.none' | t }} <a class="lk" href="{{ base_url }}{% if results.terms != blank %}?q={{ results.terms | url_encode }}&type=product{% endif %}" data-list-link>{{ 'collection.clear_filters' | t }}</a></p>
+    {%- else -%}
+      <div class="tiles" data-tiles>
+        {%- for product in items -%}{%- assign tone = forloop.index0 | modulo: 4 | plus: 1 -%}{% render 'product-card', product: product, tone: tone %}{%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+      {%- assign from = paginate.current_offset | plus: 1 -%}{%- assign to = paginate.current_offset | plus: items.size -%}
+      <p class="vw">{{ 'collection.viewing' | t: from: from, to: to, total: total }}</p>
+    {%- endif -%}
+  </div>
+</div>

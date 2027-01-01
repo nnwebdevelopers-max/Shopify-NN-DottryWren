@@ -1,0 +1,8 @@
+{%- comment -%} Name and lettering boxes. Saved with the item in the cart. block, form_id {%- endcomment -%}
+<div class="opts" data-personalize>
+  <div class="fg"><label><span class="lg">{% if block.settings.label != blank %}{{ block.settings.label }}{% else %}{{ 'product.name_label' | t }}{% endif %}</span><input class="fld" type="text" maxlength="{{ block.settings.max | default: 10 }}" name="properties[Name]" placeholder="{{ 'product.name_hint' | t }}" autocomplete="off" data-name></label><span class="hint">{{ 'product.name_note' | t }}</span></div>
+  {%- assign styles = block.settings.styles | default: 'Storybook, Block, Script' | split: ',' -%}
+  <fieldset class="fg opt"><legend>{{ 'product.lettering' | t }}</legend><div>
+    {%- for style in styles -%}<label class="sw f{{ forloop.index }}"><input type="radio" name="properties[Lettering]" value="{{ style | strip | escape }}" data-font="f{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>{{ style | strip }}</label>{%- endfor -%}
+  </div></fieldset>
+</div>

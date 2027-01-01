@@ -1,0 +1,60 @@
+{%- comment -%}
+  One product in a grid or a list.
+  product, tone: 1 to 6, loading
+{%- endcomment -%}
+{%- liquid
+  assign first = product.selected_or_first_available_variant
+  assign pic = first.featured_image | default: product.featured_image
+  assign swatch_names = settings.swatch_options | downcase | split: ','
+  assign color_at = -1
+  for option in product.options
+    assign option_name = option | downcase
+    for s in swatch_names
+      assign one = s | strip
+      if one == option_name
+        assign color_at = forloop.parentloop.index0
+      endif
+    endfor
+  endfor
+-%}
+<article class="tc" data-card="{{ product.handle }}">
+  <div class="px">
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}" tabindex="-1">{% render 'product-pic', product: product, image: pic, tone: tone, color: first.options[color_at], loading: loading %}</a>
+    {%- if product.available == false -%}
+      <span class="flag fo">{{ 'product.sold_out' | t }}</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      <span class="flag">{{ 'product.on_sale' | t }}</span>
+    {%- endif -%}
+    <span class="hb">
+      {%- if settings.show_wishlist -%}<button type="button" class="ib" data-wish="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'wishlist.add' | t: title: product.title }}">{% render 'icon', name: 'heart' %}</button>{%- endif -%}
+      {%- if settings.show_compare -%}<button type="button" class="ib" data-compare="{{ product.handle }}" data-title="{{ product.title | escape }}" data-img="{{ pic | image_url: width: 160 }}" data-url="{{ product.url }}" aria-pressed="false" aria-label="{{ 'compare.add' | t: title: product.title }}">{% render 'icon', name: 'compare' %}</button>{%- endif -%}
+    </span>
+    {%- if settings.show_quick_view -%}<button type="button" class="qvb" data-quick-view="{{ product.url }}" aria-label="{{ 'product.quick_view_of' | t: title: product.title }}"><span>{{ 'product.quick_view' | t }}</span>{% render 'icon', name: 'eye' %}</button>{%- endif -%}
+  </div>
+  <div class="ti">
+    <a class="pn" href="{{ product.url }}">{{ product.title }}</a>
+    {%- if settings.show_sku and first.sku != blank -%}<span class="sku">{{ first.sku }}</span>{%- endif -%}
+    <span class="tp">
+      <span class="pr">{% render 'price', product: product %}</span>
+      {%- if color_at >= 0 -%}
+        {%- assign values = product.options_with_values[color_at].values -%}
+        <span class="dots" role="img" aria-label="{{ 'product.colors' | t: count: values.size }}">
+          {%- for value in values limit: 4 -%}<i class="dot" style="--a: {% render 'swatch', value: value, option_value: value %}"></i>{%- endfor -%}
+          {%- if values.size > 4 -%}<span class="mo">+{{ values.size | minus: 4 }}</span>{%- endif -%}
+        </span>
+      {%- endif -%}
+    </span>
+    {%- if settings.show_stock -%}<span class="stk{% unless product.available %} no{% endunless %}">{% if product.available %}{{ 'product.in_stock' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>{%- endif -%}
+  </div>
+  <div class="ta">
+    {%- if product.available == false -%}
+      <button type="button" class="btn ac" disabled>{{ 'product.sold_out' | t }}</button>
+    {%- elsif product.has_only_default_variant -%}
+      <button type="button" class="btn ac" data-add="{{ first.id }}" aria-label="{{ 'product.add_named' | t: title: product.title }}"><span class="lbl">{{ 'product.add' | t }}</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <span class="qty" data-stepper="{{ first.id }}" hidden><button type="button" data-step="-1" aria-label="{{ 'cart.fewer' | t }}">−</button><span aria-live="polite">1</span><button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}">+</button></span>
+      <button type="button" class="lk" data-step-remove="{{ first.id }}" hidden>{{ 'general.remove' | t }}</button>
+    {%- else -%}
+      <button type="button" class="btn ac" data-quick-view="{{ product.url }}" aria-label="{{ 'product.choose_named' | t: title: product.title }}">{{ 'product.choose' | t }}</button>
+    {%- endif -%}
+  </div>
+</article>

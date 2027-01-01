@@ -1,0 +1,63 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand_1": {
+          "type": "brand",
+          "settings": {
+            "name": "Dotty Wren",
+            "text": "Gifts with a name on them, sewn and printed to order."
+          }
+        },
+        "menu_2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "menu_3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer-help"
+          }
+        },
+        "menu_4": {
+          "type": "menu",
+          "settings": {
+            "heading": "About",
+            "menu": "footer-about"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "heading": "Contact",
+            "text": "<p>Monday to Friday, 9am to 5pm</p><p>hello@example.com</p><p>(555) 010-0100</p>"
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "menu_2",
+        "menu_3",
+        "menu_4",
+        "text_5"
+      ],
+      "settings": {
+        "small_text": "Demo store.",
+        "show_payment": true,
+        "show_policies": true,
+        "show_country": true,
+        "show_language": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

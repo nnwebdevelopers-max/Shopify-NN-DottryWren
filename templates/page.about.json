@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "title": {
+      "type": "page-title"
+    },
+    "rows": {
+      "type": "picture-text",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "scene": "shop",
+            "heading": "A small shop with a big alphabet",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "scene": "hoop",
+            "heading": "Made one at a time",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>",
+            "button": "See how lettering works",
+            "link": "shopify://pages/personalizing",
+            "flip": true
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ]
+    },
+    "thanks": {
+      "type": "thank-you",
+      "settings": {
+        "heading": "Made by hand",
+        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>",
+        "button": "Write to us",
+        "link": "shopify://pages/contact-us",
+        "signature": "Dotty Wren",
+        "products": [
+          "harbor-tote",
+          "porch-mug",
+          "name-pillow"
+        ]
+      }
+    }
+  },
+  "order": [
+    "title",
+    "rows",
+    "thanks"
+  ]
+}

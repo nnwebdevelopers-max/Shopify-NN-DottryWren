@@ -1,0 +1,6 @@
+{%- if recommendations.performed -%}
+  {%- for product in recommendations.products -%}{%- assign tone = forloop.index0 | modulo: 4 | plus: 1 -%}
+    <div class="card">{% render 'product-pic', product: product, tone: tone, sizes: '150px', loading: 'lazy' %}<a class="cname" style="text-decoration: none" href="{{ product.url }}">{{ product.title }}</a><span class="pr">{% render 'price', product: product %}</span>
+      {%- if product.has_only_default_variant -%}<button type="button" class="btn ac" style="min-height: 44px" data-add="{{ product.selected_or_first_available_variant.id }}"{% unless product.available %} disabled{% endunless %}><span class="lbl">{{ 'product.add' | t }}</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></button>{%- else -%}<button type="button" class="btn ac" style="min-height: 44px; padding: 0 10px" data-quick-view="{{ product.url }}">{{ 'product.choose' | t }}</button>{%- endif -%}</div>
+  {%- endfor -%}
+{%- endif -%}

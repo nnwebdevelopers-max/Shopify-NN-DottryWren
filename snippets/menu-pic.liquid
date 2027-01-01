@@ -1,0 +1,9 @@
+{%- liquid
+  assign object = link.object
+  if link.type == 'product_link'
+    assign image = object.featured_image
+  else
+    assign image = object.image | default: object.products.first.featured_image
+  endif
+-%}
+<a href="{{ link.url }}"><span class="pic g{{ tone }}">{%- if image != blank -%}{{ image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '180px', alt: '' }}{%- endif -%}</span>{{ link.title }}</a>

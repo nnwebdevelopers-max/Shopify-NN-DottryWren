@@ -1,0 +1,7 @@
+{%- assign near = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+{%- if near.size > 0 -%}
+  {%- assign place = near.first -%}
+  <div class="pick">{% render 'icon', name: 'check' %}<div>
+    {%- if place.available -%}<strong>{{ 'pickup.available' | t: place: place.location.name }}</strong><p>{{ place.pick_up_time }}</p>{%- else -%}<strong>{{ 'pickup.unavailable' | t: place: place.location.name }}</strong>{%- endif -%}
+    <details><summary>{{ 'pickup.details' | t }}</summary>{%- for p in near -%}<div style="padding: 8px 0 4px"><strong>{{ p.location.name }}</strong>{{ p.location.address | format_address }}{{ p.location.address.phone }}</div>{%- endfor -%}</details></div></div>
+{%- endif -%}
