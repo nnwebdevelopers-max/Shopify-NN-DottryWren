@@ -11,7 +11,7 @@
   {%- assign from = collection | default: product.collections.first -%}
   {%- if from != blank -%}{% render 'breadcrumbs', title: product.title, parent: from.title, parent_url: from.url %}{%- else -%}{% render 'breadcrumbs', title: product.title %}{%- endif -%}
   <div class="p1">
-    <div class="p1g" role="group" aria-label="{{ 'product.pictures' | t }}" data-gallery>
+    <div class="p1g" role="group" aria-label="{{ 'product.pictures' | t }}" data-gallery><div class="p1gw">
       <div class="stg wpink" data-stage>
         <svg class="rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q500 62 1000 12" fill="none" stroke="var(--ink)" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
         <div class="trk" data-track>
@@ -48,7 +48,7 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
-    </div>
+    </div></div>
     <div class="p1i opts" data-info>
       {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-product-form: '' -%}
         <div class="opts">

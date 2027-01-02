@@ -133,6 +133,11 @@ async function shopping(n, part) {
     const a = await s(); await click('.pta [data-rail="1"]'); await wait(900); const b = await s(); return a.at === 1 && a.n === 10 && a.left === 0 && b.left > 100;
   });
   await step('a product with few pictures has small thumbnails', async () => { await go('/products/ribbon-ornament'); return p.$$eval('.qp', (l) => l.every((x) => x.getBoundingClientRect().width <= 113)); });
+  for (const [h, w] of [['ribbon-ornament', 1900], ['harbor-tote', 1440], ['weekend-duffel', 1280], ['team-tee', 800], ['harbor-tote', 375]]) await step(`nothing overlaps while scrolling ${h} at ${w}`, async () => {
+    await p.setViewport({ width: w, height: 900 }); await go('/products/' + h); await wait(500);
+    const bad = await p.evaluate(async () => { const box = (s) => document.querySelector(s).getBoundingClientRect(); for (let y = 0; y < 2400; y += 120) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const d = box('.p1d').top; if (box('.p1gw').bottom > d + 1 || box('.p1i > form').bottom > d + 1 && box('.p1i > form').top < d) return y; } return -1; });
+    await p.setViewport({ width: 1280, height: 860 }); if (bad >= 0) throw new Error('overlap when scrolled ' + bad); return true;
+  });
   await step('search suggests products', async () => { await p.type('header [name=q]', 'mug'); return until(() => document.querySelector('header [data-search-results] a .pic')); });
   await step('find a collection', async () => { await go('/collections'); await p.type('[data-find]', 'cap'); return p.evaluate(() => { const n = [...document.querySelectorAll('[data-patch]')].filter((x) => !x.hidden).length; return n > 0 && n < 6; }); });
   await step('color scheme changes and is kept', async () => { await click('[data-scheme-pick="s-scheme-3"]'); await go('/'); return p.evaluate(() => document.body.classList.contains('s-scheme-3')); });
