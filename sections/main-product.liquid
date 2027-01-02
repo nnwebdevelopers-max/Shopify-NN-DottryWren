@@ -76,6 +76,7 @@
                     {%- if block.settings.show_express -%}{{ form | payment_button }}{%- endif -%}
                   </div>
                   <p class="warn" role="alert" data-form-error hidden></p>
+                  {%- if section.settings.show_secure -%}<div class="secp"><p>{% render 'icon', name: 'check', size: 20 %}<span><strong>{{ 'product.secure' | t }}</strong> {{ 'product.secure_text' | t }}</span></p>{%- if shop.enabled_payment_types.size > 0 -%}<div class="pay">{%- for type in shop.enabled_payment_types -%}<span>{{ type | payment_type_svg_tag }}</span>{%- endfor -%}</div>{%- endif -%}</div>{%- endif -%}
                 </div>
               {%- when 'pickup' -%}
                 <div data-pickup data-url="{{ product.url }}" {{ block.shopify_attributes }}></div>
@@ -97,20 +98,20 @@
         </div>
       {%- endform -%}
     </div>
-    <div class="p1d">
-      <div class="det">
-        {%- for block in section.blocks -%}
-          {%- case block.type -%}
-            {%- when 'description' -%}
-              {%- if product.description != blank -%}<details open {{ block.shopify_attributes }}><summary>{{ block.settings.heading }}</summary><div class="ovw" data-more><div class="rte">{{ product.description }}</div></div><button type="button" class="lk ovb" data-more-flip data-less="{{ 'product.show_less' | t }}" data-more-text="{{ 'product.show_more' | t }}" aria-expanded="false">{{ 'product.show_more' | t }}</button></details>{%- endif -%}
-            {%- when 'tab' -%}
-              <details {{ block.shopify_attributes }}><summary>{{ block.settings.heading }}</summary><div class="rte" style="padding-bottom: 18px">{{ block.settings.text }}{% if block.settings.page != blank %}{{ block.settings.page.content }}{% endif %}</div></details>
-          {%- endcase -%}
-        {%- endfor -%}
-      </div>
-      {%- if section.settings.show_secure -%}<div class="secp"><p><strong>{{ 'product.secure' | t }}</strong> {{ 'product.secure_text' | t }}</p><div class="pay">{%- for type in shop.enabled_payment_types -%}<span>{{ type | payment_type_svg_tag }}</span>{%- endfor -%}</div></div>{%- endif -%}
-    </div>
   </div>
+  {%- assign n = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'tab' or block.type == 'description' and product.description != blank -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if n > 0 -%}
+    <div class="p1d" data-tabs="click">
+      <div class="ptl" role="tablist" aria-label="{{ 'product.details' | t }}">
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}{%- if block.type == 'tab' or block.type == 'description' and product.description != blank -%}{%- assign n = n | plus: 1 -%}<button type="button" class="chip" role="tab" id="tab-{{ block.id }}" aria-controls="pane-{{ block.id }}" aria-selected="{% if n == 1 %}true{% else %}false{% endif %}"{% if n > 1 %} tabindex="-1"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.heading }}</button>{%- endif -%}{%- endfor -%}
+      </div>
+      <div class="pdc">
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}{%- if block.type == 'tab' or block.type == 'description' and product.description != blank -%}{%- assign n = n | plus: 1 -%}<div class="rte" role="tabpanel" id="pane-{{ block.id }}" aria-labelledby="tab-{{ block.id }}" tabindex="0"{% if n > 1 %} hidden{% endif %}>{% if block.type == 'description' %}{{ product.description }}{% else %}{{ block.settings.text }}{% if block.settings.page != blank %}{{ block.settings.page.content }}{% endif %}{% endif %}</div>{%- endif -%}{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
   {%- if section.settings.show_bar -%}
     <div class="sbar" role="region" aria-label="{{ 'product.add' | t }}" data-bar>
       <span class="pic g1">{{ current.featured_image | default: product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', data-bar-img: '' }}</span>
@@ -305,7 +306,7 @@
     },
     {
       "type": "tab",
-      "name": "Folding text",
+      "name": "Details tab",
       "settings": [
         {
           "type": "text",
