@@ -1,9 +1,10 @@
+{% render 'section-style', section: section %}
 <article>
-  <div class="pad tb mid">{% render 'breadcrumbs', title: article.title, parent: blog.title, parent_url: blog.url %}<h1>{{ article.title }}</h1><p>{% if section.settings.show_author %}{{ article.author }}, {% endif %}{{ article.published_at | time_tag: format: 'date' }}</p></div>
+  <div class="pad tb mid">{% render 'breadcrumbs', title: article.title, parent: blog.title, parent_url: blog.url %}<h1>{{ article.title }}</h1><p>{% if section.settings.show_author %}{{ article.author }}{% if section.settings.show_date %}, {% endif %}{% endif %}{% if section.settings.show_date %}{{ article.published_at | time_tag: format: 'date' }}{% endif %}</p></div>
   <section class="pad sec">
-    {%- if article.image != blank -%}<div class="artv">{% render 'picture', image: article.image, sizes: '(min-width: 1020px) 980px, 100vw', loading: 'eager' %}</div>{%- endif -%}
+    {%- if article.image != blank and section.settings.show_image -%}<div class="artv">{% render 'picture', image: article.image, sizes: '(min-width: 1020px) 980px, 100vw', loading: 'eager' %}</div>{%- endif -%}
     <div class="prose roomy"><div class="rte">{{ article.content }}</div>
-      <p style="margin-top: 30px; display: flex; gap: 20px; flex-wrap: wrap">{% if blog.previous_article %}<a href="{{ blog.previous_article }}">{{ 'blog.previous' | t }}</a>{% endif %}{% if blog.next_article %}<a href="{{ blog.next_article }}">{{ 'blog.next' | t }}</a>{% endif %}</p>
+      {%- if section.settings.show_neighbors -%}<p style="margin-top: 30px; display: flex; gap: 20px; flex-wrap: wrap">{% if blog.previous_article %}<a href="{{ blog.previous_article }}">{{ 'blog.previous' | t }}</a>{% endif %}{% if blog.next_article %}<a href="{{ blog.next_article }}">{{ 'blog.next' | t }}</a>{% endif %}</p>{%- endif -%}
       {%- if blog.comments_enabled? -%}
         <h2 id="comments">{{ 'blog.comments' | t }} ({{ article.comments_count }})</h2>
         {%- paginate article.comments by 20 -%}{%- for comment in article.comments -%}<div class="cmt"><strong>{{ comment.author }}</strong> <span class="sku">{{ comment.created_at | time_tag: format: 'date' }}</span><div>{{ comment.content }}</div></div>{%- endfor -%}{% render 'pagination', paginate: paginate %}{%- endpaginate -%}
@@ -29,6 +30,158 @@
       "id": "show_author",
       "label": "Show author",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show main picture",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_neighbors",
+      "label": "Show previous and next links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_width",
+      "label": "Text width",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "normal"
     }
   ]
 }

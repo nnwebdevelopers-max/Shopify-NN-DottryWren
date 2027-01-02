@@ -1,3 +1,4 @@
+{% render 'section-style', section: section %}
 <div class="pad tb">{%- assign title = 'cart.title' | t -%}{% render 'breadcrumbs', title: title %}<h1>{{ title }}</h1></div>
 <section class="pad sec" data-cart-page data-cart-section="{{ section.id }}">
   <div data-cart-body>
@@ -8,7 +9,7 @@
         <div>{% render 'cart-progress' %}{% render 'cart-lines' %}</div>
         <aside class="sum"><h2>{{ 'cart.summary' | t }}</h2>{% render 'cart-totals', id: 'page' %}
           {%- if settings.show_express and additional_checkout_buttons -%}<div class="xp"><p>{{ 'cart.faster' | t }}</p><div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div></div>{%- endif -%}
-          <a href="{{ routes.all_products_collection_url }}" class="lk">{{ 'cart.keep_shopping' | t }}</a></aside>
+          <a href="{{ routes.all_products_collection_url }}" class="lk keep">{{ 'cart.keep_shopping' | t }}</a></aside>
       </div>
     {%- endif -%}
     <div class="svd" data-saved hidden><div class="svh"><h2>{{ 'cart.saved' | t }}</h2><button type="button" class="lk" data-saved-all>{{ 'cart.move_all' | t }}</button></div><div class="grid4" data-saved-list></div></div>
@@ -17,6 +18,117 @@
 {% schema %}
 {
   "name": "Cart",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_progress",
+      "label": "Show free shipping bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_keep",
+      "label": "Show Keep shopping link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Notes, discounts, gift wrap, selecting several items and Save for later are in Theme settings > Cart."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
+    }
+  ]
 }
 {% endschema %}

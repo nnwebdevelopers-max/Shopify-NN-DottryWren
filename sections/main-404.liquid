@@ -1,5 +1,6 @@
+{% render 'section-style', section: section %}
 <div class="pad tb"><h1>{{ section.settings.heading }}</h1><p>{{ section.settings.text }}</p></div>
-<section class="pad sec"><div class="emp e404"><div class="mini" style="margin: 0"><span class="pic g1" style="border-radius: 22px"><svg viewBox="0 0 400 400" aria-hidden="true"><text x="200" y="250" text-anchor="middle" font-size="150" class="nm" style="fill: var(--deep)">404</text></svg></span></div><a href="{{ routes.root_url }}" class="btn">{{ 'missing.back' | t }}</a> <a href="{{ routes.search_url }}" class="lk">{{ 'missing.search' | t }}</a></div></section>
+<section class="pad sec"><div class="emp e404"><div class="mini" style="margin: 0"><span class="pic g1" style="border-radius: 22px"><svg viewBox="0 0 400 400" aria-hidden="true"><text x="200" y="250" text-anchor="middle" font-size="150" class="nm" style="fill: var(--deep)">{{ section.settings.number | escape }}</text></svg></span></div><a href="{{ routes.root_url }}" class="btn">{{ 'missing.back' | t }}</a> {% if section.settings.show_search_link %}<a href="{{ routes.search_url }}" class="lk">{{ 'missing.search' | t }}</a>{% endif %}</div></section>
 {% schema %}
 {
   "name": "Page not found",
@@ -15,6 +16,106 @@
       "id": "text",
       "label": "Text",
       "default": "It may have moved, or the link has a typo."
+    },
+    {
+      "type": "text",
+      "id": "number",
+      "label": "Big text",
+      "default": "404"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_link",
+      "label": "Show search link",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
     }
   ]
 }

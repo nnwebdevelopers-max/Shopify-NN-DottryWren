@@ -1,0 +1,69 @@
+{%- comment -%} Turns a section's layout settings into styles for that section only. Settings a section does not have are skipped. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign id = '#shopify-section-' | append: section.id
+  assign hide = ''
+  if s.show_sort == false
+    assign hide = hide | append: '.sort|'
+  endif
+  if s.show_view == false
+    assign hide = hide | append: '.vbs|'
+  endif
+  if s.show_count == false
+    assign hide = hide | append: '.tbar .cnt|'
+  endif
+  if s.show_crumbs == false
+    assign hide = hide | append: '.crumb|'
+  endif
+  if s.show_banner_pictures == false
+    assign hide = hide | append: '.heads|'
+  endif
+  if s.show_thumbs == false
+    assign hide = hide | append: '.quilt|'
+  endif
+  if s.show_zoom == false
+    assign hide = hide | append: '.zoomb|'
+  endif
+  if s.show_rope == false
+    assign hide = hide | append: '.rope|.peg|'
+  endif
+  if s.show_title == false
+    assign hide = hide | append: '.tb|'
+  endif
+  if s.show_search == false
+    assign hide = hide | append: '.search|'
+  endif
+  if s.show_labels == false
+    assign hide = hide | append: '.ul|'
+  endif
+  if s.show_progress == false
+    assign hide = hide | append: '.ship|'
+  endif
+  if s.show_keep == false
+    assign hide = hide | append: '.keep|'
+  endif
+  assign hide = hide | split: '|'
+-%}
+{%- capture vars -%}
+  {%- case s.width -%}{%- when 'full' -%}--pw:initial;{%- when '1600' or '1200' or '900' -%}--pw:{{ s.width }}px;{%- endcase -%}
+  {%- case s.align -%}{%- when 'left' -%}--al:left;--hj:space-between;--aj:flex-start;--ml:0;--mr:auto;{%- when 'center' -%}--al:center;--hj:center;--aj:center;--ml:auto;--mr:auto;{%- when 'right' -%}--al:right;--hj:flex-end;--aj:flex-end;--ml:auto;--mr:0;{%- endcase -%}
+  {%- case s.text_align -%}{%- when 'center' or 'right' -%}--at:{{ s.text_align }};{%- endcase -%}
+  {%- case s.text_width -%}{%- when 'wide' -%}--tw:1300px;{%- when 'full' -%}--tw:none;{%- endcase -%}
+  {%- if s.columns -%}--n:{{ s.columns }};{%- endif -%}
+  {%- case s.links_align -%}{%- when 'left' -%}--lj:flex-start;{%- when 'right' -%}--lj:flex-end;{%- endcase -%}
+  {%- case s.details_align -%}{%- when 'left' -%}--dl:0;{%- when 'right' -%}--dr:0;{%- endcase -%}
+{%- endcapture -%}
+{%- capture box -%}
+  {%- case s.space_top -%}{%- when 'none' -%}padding-top:0!important;{%- when 'small' -%}padding-top:24px!important;{%- when 'large' -%}padding-top:clamp(72px,9vw,140px)!important;{%- endcase -%}
+  {%- case s.space_bottom -%}{%- when 'none' -%}padding-bottom:0!important;{%- when 'small' -%}padding-bottom:24px!important;{%- when 'large' -%}padding-bottom:clamp(72px,9vw,140px)!important;{%- endcase -%}
+  {%- if s.background and s.background != 'normal' -%}background:var(--{{ s.background }})!important;{%- endif -%}
+{%- endcapture -%}
+{%- capture css -%}
+  {%- if vars != blank -%}{{ id }}{ {{- vars -}} }{%- endif -%}
+  {%- if box != blank -%}{{ id }}>section,{{ id }}>nav,{{ id }}>div>section{ {{- box -}} }{%- endif -%}
+  {%- if s.banner and s.banner != 'normal' -%}{{ id }} :is(.tb,.ctop,.cotop){background:var(--{{ s.banner }})}{%- endif -%}
+  {%- if hide.size > 0 -%}{%- for one in hide -%}{{ id }} {{ one }}{% unless forloop.last %},{% endunless %}{%- endfor -%}{display:none!important}{%- endif -%}
+  {%- if s.show_banner_pictures == false -%}{{ id }} .ctop{grid-template-columns:minmax(0,1fr)}{{ id }} .ctop>.pad{min-height:0;--pg:max(clamp(18px,3.6vw,48px),calc((100% - var(--pw,100%))/2))}{%- endif -%}
+  {%- if s.show_on == 'desktop' -%}@media (max-width:760px){ {{- id -}} {display:none} }{%- elsif s.show_on == 'phone' -%}@media (min-width:761px){ {{- id -}} {display:none} }{%- endif -%}
+{%- endcapture -%}
+{%- if css != blank -%}<style>{{ css }}</style>{%- endif -%}

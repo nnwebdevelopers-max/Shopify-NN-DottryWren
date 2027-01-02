@@ -1,5 +1,6 @@
-<section class="pad sec"><div class="det wide">
-  {%- for block in section.blocks -%}<details{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="rte" style="padding-bottom: 18px">{{ block.settings.answer }}</div></details>{%- endfor -%}
+{% render 'section-style', section: section %}
+<section class="pad sec">{% if section.settings.heading != blank %}<h2 class="qh">{{ section.settings.heading }}</h2>{% endif %}<div class="det wide">
+  {%- for block in section.blocks -%}<details{% if forloop.first and section.settings.first_open %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="rte" style="padding-bottom: 18px">{{ block.settings.answer }}</div></details>{%- endfor -%}
 </div>{% if section.settings.text != blank %}<p style="margin-top: 28px">{{ section.settings.text }} {% if section.settings.link_text != blank %}<a href="{{ section.settings.link | default: settings.contact_page.url }}">{{ section.settings.link_text }}</a>{% endif %}</p>{% endif %}</section>
 {% schema %}
 {
@@ -22,6 +23,193 @@
       "id": "link",
       "label": "Link",
       "info": "Goes to your contact page if empty"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Start with the first answer open",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "space_top",
+      "label": "Space above",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "space_bottom",
+      "label": "Space below",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "all",
+          "label": "All screens"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop only"
+        },
+        {
+          "value": "phone",
+          "label": "Phones only"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "select",
+      "id": "text_width",
+      "label": "Text width",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "normal"
     }
   ],
   "blocks": [

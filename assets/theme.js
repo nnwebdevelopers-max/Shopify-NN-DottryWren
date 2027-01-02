@@ -440,7 +440,7 @@
       inner.insertAdjacentHTML('beforeend', `<p>${esc(slides[at].dataset.label)} <span>${at + 1} / ${count}</span></p>`);
       if (count > 1) { const [a, b] = $$('.ctl .arrow', g).map((x) => x.cloneNode(true)); inner.before(a); inner.after(b); }
     }
-    const zoom = () => { fillBox(); open(box); };
+    const zoom = () => { if (root.hasAttribute('data-no-zoom')) return; fillBox(); open(box); };
     const arrows = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(at + (e.key === 'ArrowLeft' ? -1 : 1), true); } };
 
     g.addEventListener('click', (e) => {
@@ -688,7 +688,7 @@
   function paintView() {
     const body = $('[data-list-body]');
     if (!body) return;
-    const list = store.get('view') === 'list', off = store.get('side') === 'off', hide = $('[data-filters-hide]', body);
+    const was = store.get('side'), look = store.get('view'), list = (look.length ? look : listing && listing.dataset.start) === 'list', off = (was.length ? was : listing && listing.dataset.side) === 'off', hide = $('[data-filters-hide]', body);
     $$('[data-tiles]', body).forEach((t) => t.classList.toggle('lst', list));
     $$('[data-view]', body).forEach((b) => { const on = (b.dataset.view === 'list') === list; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     if (hide) { body.classList.toggle('off', off); hide.textContent = off ? hide.dataset.show : hide.dataset.hide; hide.setAttribute('aria-expanded', !off); }
@@ -707,7 +707,7 @@
       const link = e.target.closest('[data-list-link], [data-page-link]'), view = e.target.closest('[data-view]'), body = $('[data-list-body]', listing);
       if (link) { e.preventDefault(); loadList(link.getAttribute('href'), true).then(() => { if (link.matches('[data-page-link]')) $('[data-list-body]', listing).scrollIntoView({ behavior: 'smooth' }); }); }
       if (view) { store.set('view', view.dataset.view); paintView(); }
-      if (e.target.closest('[data-filters-hide]')) { store.set('side', store.get('side') === 'off' ? 'on' : 'off'); paintView(); }
+      if (e.target.closest('[data-filters-hide]')) { store.set('side', body.classList.contains('off') ? 'on' : 'off'); paintView(); }
       const shut = (on) => { body.classList.toggle('draw', on); document.body.style.overflow = on ? 'hidden' : ''; $(on ? '[data-filters-close]' : '[data-filters-open]', body).focus(); };
       if (e.target.closest('[data-filters-open]')) shut(true);
       if (e.target.closest('[data-filters-close]')) shut(false);

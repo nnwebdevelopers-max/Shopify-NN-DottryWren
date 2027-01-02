@@ -1,3 +1,4 @@
+{% render 'section-style', section: section %}
 <div data-quilt>
 <div class="cotop"><div class="pad"><div>{%- assign title = 'general.collections' | t -%}{% render 'breadcrumbs', title: title %}<h1>{{ title }}</h1><p>{{ section.settings.text }}</p></div>
   <form class="search cfind" role="search" data-find-form><input type="search" aria-label="{{ 'collections.find' | t }}" placeholder="{{ 'collections.find' | t }}" data-find><button type="submit" aria-label="{{ 'collections.find' | t }}">{% render 'icon', name: 'search' %}</button></form></div></div>
@@ -56,6 +57,133 @@
       "type": "collection",
       "id": "sale_collection",
       "label": "Marked as On sale"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Items in a row on desktop",
+      "min": 3,
+      "max": 7,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search box",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort menu",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view",
+      "label": "Show quilt and list buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show number of collections",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
     }
   ],
   "blocks": [

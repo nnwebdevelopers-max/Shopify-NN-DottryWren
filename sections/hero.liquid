@@ -1,6 +1,12 @@
-<section class="hero">
-  <div class="hv">{% render 'picture', image: section.settings.image, scene: section.settings.scene, sizes: '100vw', loading: 'eager' %}</div>
-  <div class="hbox">
+{% render 'section-style', section: section %}
+{%- liquid
+  assign tall = section.settings.height
+  assign wide = section.settings.box_width
+-%}
+<section class="hero h-{{ tall }} b-{{ section.settings.box_place }} w-{{ wide }}">
+  <div class="hv{% if section.settings.image_phone != blank %} hd1{% endif %}">{% render 'picture', image: section.settings.image, scene: section.settings.scene, sizes: '100vw', loading: 'eager' %}</div>
+  {%- if section.settings.image_phone != blank -%}<div class="hv hp1">{% render 'picture', image: section.settings.image_phone, sizes: '100vw', loading: 'lazy' %}</div>{%- endif -%}
+  <div class="hbox" style="background: var(--{{ section.settings.box_color }})">
     <h1>{{ section.settings.heading }}</h1>
     {%- if section.settings.text != blank -%}<p style="margin: 14px 0 22px; font-size: 18px">{{ section.settings.text }}</p>{%- endif -%}
     <div class="row2">
@@ -79,6 +85,176 @@
       "type": "url",
       "id": "link_2",
       "label": "Second button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_phone",
+      "label": "Picture for phones",
+      "info": "Optional. 900 x 900 pixels"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Picture height",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "box_place",
+      "label": "Text box position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "box_color",
+      "label": "Text box color",
+      "options": [
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        }
+      ],
+      "default": "pri"
+    },
+    {
+      "type": "select",
+      "id": "box_width",
+      "label": "Text box width",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Medium"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "all",
+          "label": "All screens"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop only"
+        },
+        {
+          "value": "phone",
+          "label": "Phones only"
+        }
+      ],
+      "default": "all"
     }
   ],
   "presets": [

@@ -41,6 +41,110 @@
     ]
   },
   {
+    "name": "Page layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "page_width",
+        "label": "Page width",
+        "options": [
+          {
+            "value": "full",
+            "label": "Full width"
+          },
+          {
+            "value": "boxed",
+            "label": "Limited width"
+          }
+        ],
+        "default": "full",
+        "info": "Every section can also have its own width"
+      },
+      {
+        "type": "range",
+        "id": "page_max",
+        "label": "Widest the page can be",
+        "min": 1000,
+        "max": 2000,
+        "step": 20,
+        "default": 1440,
+        "unit": "px",
+        "visible_if": "{{ settings.page_width == 'boxed' }}"
+      },
+      {
+        "type": "select",
+        "id": "heading_align",
+        "label": "Heading alignment",
+        "options": [
+          {
+            "value": "design",
+            "label": "Design default"
+          },
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "design",
+        "info": "Every section can also have its own alignment"
+      },
+      {
+        "type": "select",
+        "id": "section_space",
+        "label": "Space between sections",
+        "options": [
+          {
+            "value": "normal",
+            "label": "Normal"
+          },
+          {
+            "value": "small",
+            "label": "Compact"
+          },
+          {
+            "value": "large",
+            "label": "Roomy"
+          }
+        ],
+        "default": "normal"
+      },
+      {
+        "type": "select",
+        "id": "button_shape",
+        "label": "Button shape",
+        "options": [
+          {
+            "value": "round",
+            "label": "Round"
+          },
+          {
+            "value": "soft",
+            "label": "Soft corners"
+          },
+          {
+            "value": "square",
+            "label": "Square"
+          }
+        ],
+        "default": "round"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_motion",
+        "label": "Show animations",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Colors",
     "settings": [
       {
@@ -180,6 +284,26 @@
         "id": "script_font",
         "label": "Script lettering",
         "default": "lobster_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading size",
+        "min": 70,
+        "max": 130,
+        "step": 5,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "type": "range",
+        "id": "text_size",
+        "label": "Text size",
+        "min": 15,
+        "max": 20,
+        "step": 1,
+        "default": 17,
+        "unit": "px"
       }
     ]
   },
@@ -242,6 +366,50 @@
         "type": "page",
         "id": "compare_page",
         "label": "Compare page"
+      },
+      {
+        "type": "select",
+        "id": "card_align",
+        "label": "Text alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "select",
+        "id": "phone_columns",
+        "label": "Products in a row on phones",
+        "options": [
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "1",
+            "label": "1"
+          }
+        ],
+        "default": "2"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_dots",
+        "label": "Show color dots",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_card_button",
+        "label": "Show Add to cart button",
+        "default": true
       }
     ]
   },
@@ -345,6 +513,18 @@
         "id": "gift_wrap",
         "label": "Gift wrap product",
         "info": "Its price is charged for each wrapped item. Leave empty to hide gift wrap."
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_select",
+        "label": "Let shoppers select several items",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_save",
+        "label": "Let shoppers save items for later",
+        "default": true
       }
     ]
   },

@@ -1,3 +1,4 @@
+{% render 'section-style', section: section %}
 {%- liquid
   assign current = product.selected_or_first_available_variant
   assign spot = product.metafields.custom.name_spot.value | default: product.metafields.custom.name_spot
@@ -7,12 +8,12 @@
 {%- if section.settings.links.links.size > 0 -%}
   <nav class="pad pills" style="padding-bottom: 0" aria-label="{{ 'collection.popular' | t }}">{%- for link in section.settings.links.links -%}<a href="{{ link.url }}" class="chip">{{ link.title }}</a>{%- endfor -%}</nav>
 {%- endif -%}
-<section class="pad" style="padding-top: 18px" data-product data-url="{{ product.url }}" data-section="{{ section.id }}">
+<section class="pad" style="padding-top: 18px" data-product data-url="{{ product.url }}" data-section="{{ section.id }}"{% unless section.settings.show_zoom %} data-no-zoom{% endunless %}>
   {%- assign from = collection | default: product.collections.first -%}
   {%- if from != blank -%}{% render 'breadcrumbs', title: product.title, parent: from.title, parent_url: from.url %}{%- else -%}{% render 'breadcrumbs', title: product.title %}{%- endif -%}
-  <div class="p1">
+  <div class="p1 z-{{ section.settings.gallery_size }}{% if section.settings.gallery_side == 'right' %} swap{% endif %}">
     <div class="p1g" role="group" aria-label="{{ 'product.pictures' | t }}" data-gallery><div class="p1gw">
-      <div class="stg wpink" data-stage>
+      <div class="stg wpink" style="--gc: var(--{{ section.settings.gallery_color }})" data-stage>
         <svg class="rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q500 62 1000 12" fill="none" stroke="var(--ink)" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
         <div class="trk" data-track>
           {%- for media in product.media -%}
@@ -115,7 +116,7 @@
   </div>
   {%- assign n = 0 -%}{%- for block in section.blocks -%}{%- if block.type == 'tab' or block.type == 'description' and product.description != blank -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
   {%- if n > 0 -%}
-    <div class="p1d" data-tabs="click">
+    <div class="p1d" data-tabs="click"{% if section.settings.details_color != 'normal' %} style="--dc: var(--{{ section.settings.details_color }})"{% endif %}>
       <div class="ptl" role="tablist" aria-label="{{ 'product.details' | t }}">
         {%- assign n = 0 -%}
         {%- for block in section.blocks -%}{%- if block.type == 'tab' or block.type == 'description' and product.description != blank -%}{%- assign n = n | plus: 1 -%}<button type="button" class="chip" role="tab" id="tab-{{ block.id }}" aria-controls="pane-{{ block.id }}" aria-selected="{% if n == 1 %}true{% else %}false{% endif %}"{% if n > 1 %} tabindex="-1"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.heading }}</button>{%- endif -%}{%- endfor -%}
@@ -164,6 +165,214 @@
       "label": "Close-up pictures",
       "default": "The finish",
       "info": "Pictures with this alt text fill the whole patch"
+    },
+    {
+      "type": "select",
+      "id": "gallery_side",
+      "label": "Pictures",
+      "options": [
+        {
+          "value": "left",
+          "label": "On the left"
+        },
+        {
+          "value": "right",
+          "label": "On the right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "gallery_size",
+      "label": "Picture size",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Medium"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "gallery_color",
+      "label": "Color behind the pictures",
+      "options": [
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        }
+      ],
+      "default": "pri"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rope",
+      "label": "Show clothesline and pegs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbs",
+      "label": "Show small pictures",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_zoom",
+      "label": "Let shoppers enlarge pictures",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "links_align",
+      "label": "Quick links alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "details_align",
+      "label": "Details tabs alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "details_color",
+      "label": "Color behind the details",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "text_width",
+      "label": "Text width",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        }
+      ],
+      "default": "normal"
     }
   ],
   "blocks": [

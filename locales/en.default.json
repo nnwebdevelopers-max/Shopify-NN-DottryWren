@@ -199,8 +199,11 @@
     "clear": "Clear wishlist",
     "empty": "Nothing saved yet. Use the heart on any product."
   },
+  "missing": {
+    "back": "Back to the shop",
+    "search": "Search instead"
+  },
   "blog": {
-    "see_all": "See all posts",
     "previous": "Previous post",
     "next": "Next post",
     "comments": "Comments",
@@ -211,10 +214,6 @@
     "send": "Post comment",
     "topics": "Topics",
     "all": "All"
-  },
-  "missing": {
-    "back": "Back to the shop",
-    "search": "Search instead"
   },
   "compare": {
     "clear": "Clear all",

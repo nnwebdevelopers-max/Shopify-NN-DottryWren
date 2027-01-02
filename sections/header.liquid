@@ -1,5 +1,6 @@
+{% render 'section-style', section: section %}
 <header class="hdr{% if section.settings.sticky %} stay{% endif %}" data-header>
-  <div class="head pad">
+  <div class="head pad{% if section.settings.logo_place == 'center' %} lc{% endif %}">
     <button type="button" class="mbtn" data-open="mobile-menu" aria-label="{{ 'header.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
     <a class="logo wm" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
       {%- if settings.logo != blank -%}
@@ -14,15 +15,15 @@
       <button type="submit" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search' %}</button>
       <div class="sres" id="search-results" data-search-results hidden></div>
     </form>
-    {%- if shop.customer_accounts_enabled -%}
+    <div class="uts">{%- if shop.customer_accounts_enabled -%}
       <a class="util" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}{{ 'header.account' | t }}{% else %}{{ 'header.log_in' | t }}{% endif %}">{% render 'icon', name: 'user', size: 24 %}<span class="ul">{% if customer %}{{ 'header.account_short' | t }}{% else %}{{ 'header.log_in' | t }}{% endif %}</span></a>
     {%- endif -%}
     {%- if settings.show_wishlist and settings.wishlist_page != blank -%}
       <a class="util" href="{{ settings.wishlist_page.url }}" aria-label="{{ 'wishlist.title' | t }}">{% render 'icon', name: 'heart', size: 24 %}<span class="ul">{{ 'wishlist.title' | t }}</span><span class="n" data-count="wish"></span></a>
     {%- endif -%}
-    <a class="util" href="{{ routes.cart_url }}" data-cart-link aria-label="{{ 'header.cart' | t }}">{% render 'icon', name: 'bag', size: 24 %}<span class="ul">{{ 'header.cart' | t }}</span><span class="n" data-count="cart">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
+    <a class="util" href="{{ routes.cart_url }}" data-cart-link aria-label="{{ 'header.cart' | t }}">{% render 'icon', name: 'bag', size: 24 %}<span class="ul">{{ 'header.cart' | t }}</span><span class="n" data-count="cart">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a></div>
   </div>
-  <nav class="nav" aria-label="{{ 'header.main' | t }}"{% if section.settings.hover %} data-hover{% endif %}>
+  <nav class="nav{% if section.settings.menu_caps %} caps{% endif %}{% if section.settings.panel_align == 'center' %} mid{% endif %}" style="--mj: {% case section.settings.menu_align %}{% when 'left' %}flex-start{% when 'right' %}flex-end{% when 'spread' %}space-between{% else %}center{% endcase %}; --ms: {{ section.settings.menu_size }}px" aria-label="{{ 'header.main' | t }}"{% if section.settings.hover %} data-hover{% endif %}>
     {%- for link in section.settings.menu.links -%}
       {%- liquid
         assign style = 'dropdown'
@@ -46,7 +47,7 @@
     {%- endfor -%}
   </nav>
 </header>
-<dialog class="mnav" id="mobile-menu" aria-label="{{ 'header.menu' | t }}">
+<dialog class="mnav{% if section.settings.phone_align == 'center' %} mid{% endif %}" id="mobile-menu" aria-label="{{ 'header.menu' | t }}">
   <div class="in">
     <div class="dh"><h2>{{ 'header.menu' | t }}</h2><button type="button" class="rx" data-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close', size: 18 %}</button></div>
     <div class="sc">
@@ -95,6 +96,142 @@
       "label": "Open menus on hover",
       "default": true,
       "info": "Touch screens and keyboards still open menus with a tap or Enter"
+    },
+    {
+      "type": "select",
+      "id": "logo_place",
+      "label": "Logo position on desktop",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search box",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "Show words beside the icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Menu"
+    },
+    {
+      "type": "select",
+      "id": "menu_align",
+      "label": "Menu alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "spread",
+          "label": "Spread across"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "panel_align",
+      "label": "Open menu alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "phone_align",
+      "label": "Phone menu alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "menu_size",
+      "label": "Menu text size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "default": 17,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "menu_caps",
+      "label": "Capital letters",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "blocks": [

@@ -1,8 +1,9 @@
+{% render 'section-style', section: section %}
 <div class="pad tb">{% render 'breadcrumbs', title: blog.title %}<h1>{{ blog.title }}</h1></div>
 <section class="pad sec">
   {%- if section.settings.show_tags and blog.all_tags.size > 1 -%}<nav class="tags" aria-label="{{ 'blog.topics' | t }}"><a class="chip{% if current_tags == blank %} on{% endif %}" href="{{ blog.url }}">{{ 'blog.all' | t }}</a>{%- for tag in blog.all_tags -%}<a class="chip{% if current_tags contains tag %} on{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>{%- endfor -%}</nav>{%- endif -%}
   {%- paginate blog.articles by section.settings.per_page -%}
-    <div class="posts">{%- for article in blog.articles -%}{% render 'post-card', article: article, show_date: section.settings.show_date %}{%- endfor -%}</div>
+    <div class="posts{% if section.settings.layout == 'even' %} even{% endif %}">{%- for article in blog.articles -%}{% render 'post-card', article: article, show_date: section.settings.show_date %}{%- endfor -%}</div>
     {% render 'pagination', paginate: paginate %}
   {%- endpaginate -%}
 </section>
@@ -30,6 +31,116 @@
       "id": "show_tags",
       "label": "Show topics",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Post sizes",
+      "options": [
+        {
+          "value": "mixed",
+          "label": "First two large"
+        },
+        {
+          "value": "even",
+          "label": "All the same"
+        }
+      ],
+      "default": "mixed"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
     }
   ]
 }
