@@ -88,7 +88,21 @@
                   {%- if block.settings.text_4 != blank -%}<li>{% render 'icon', name: 'box' %}<div>{{ block.settings.text_4 }}</div></li>{%- endif -%}
                 </ul>
               {%- when 'share' -%}
-                <details class="shr" {{ block.shopify_attributes }}><summary class="chip" style="list-style: none; cursor: pointer">{{ 'product.share' | t }}</summary><div class="shx"><input class="fld" type="text" readonly aria-label="{{ 'product.link' | t }}" value="{{ shop.url }}{{ product.url }}"><button type="button" class="btn" data-copy>{{ 'product.copy' | t }}</button></div></details>
+                {%- assign link = request.origin | append: product.url -%}{%- assign link_q = link | url_encode -%}{%- assign title_q = product.title | url_encode -%}
+                <details class="shr" data-share {{ block.shopify_attributes }}>
+                  <summary class="chip">{% render 'icon', name: 'share', size: 20 %}{{ 'product.share' | t }}</summary>
+                  <div class="shx">
+                    <div class="shl"><input type="text" readonly aria-label="{{ 'product.link' | t }}" value="{{ link }}"><button type="button" data-copy aria-label="{{ 'product.copy' | t }}" title="{{ 'product.copy' | t }}"><span class="c1">{% render 'icon', name: 'copy' %}</span><span class="c2">{% render 'icon', name: 'check' %}</span></button></div>
+                    {%- if block.settings.x or block.settings.facebook or block.settings.pinterest -%}
+                      <div class="shs">
+                        {%- if block.settings.x -%}<a href="https://x.com/intent/post?text={{ title_q }}&url={{ link_q }}" target="_blank" rel="noopener" aria-label="{{ 'product.share_x' | t }}">{% render 'icon', name: 'x' %}{{ 'product.post' | t }}</a>{%- endif -%}
+                        {%- if block.settings.facebook -%}<a href="https://www.facebook.com/sharer/sharer.php?u={{ link_q }}" target="_blank" rel="noopener" aria-label="{{ 'product.share_facebook' | t }}">{% render 'icon', name: 'facebook' %}{{ 'product.share_short' | t }}</a>{%- endif -%}
+                        {%- if block.settings.pinterest -%}<a href="https://www.pinterest.com/pin/create/button/?url={{ link_q }}&media={{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | url_encode }}&description={{ title_q }}" target="_blank" rel="noopener" aria-label="{{ 'product.share_pinterest' | t }}">{% render 'icon', name: 'pinterest' %}{{ 'product.pin' | t }}</a>{%- endif -%}
+                      </div>
+                    {%- endif -%}
+                    <span class="vh" role="status" data-copied></span>
+                  </div>
+                </details>
               {%- when 'text' -%}
                 <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
               {%- when '@app' -%}
@@ -277,7 +291,27 @@
     {
       "type": "share",
       "name": "Share",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "x",
+          "label": "X",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "facebook",
+          "label": "Facebook",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "pinterest",
+          "label": "Pinterest",
+          "default": true
+        }
+      ]
     },
     {
       "type": "text",

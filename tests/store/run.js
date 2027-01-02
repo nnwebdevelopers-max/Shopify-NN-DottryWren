@@ -139,6 +139,19 @@ async function shopping(n, part) {
     await p.setViewport({ width: 1280, height: 860 }); if (bad >= 0) throw new Error('overlap when scrolled ' + bad); return true;
   });
   await step('product details tabs always show one filled panel', async () => { await go('/products/ribbon-ornament'); return p.evaluate(() => { const box = document.querySelector('.p1d'); return [...box.querySelectorAll('[role=tab]')].length === 4 && [...box.querySelectorAll('[role=tab]')].every((x) => { x.click(); const on = [...box.querySelectorAll('[role=tabpanel]')].filter((q) => !q.hidden); return on.length === 1 && on[0].id === x.getAttribute('aria-controls') && on[0].innerText.trim().length > 10; }); }); });
+  await step('share box opens, copies, links out and closes', async () => {
+    await go('/products/ribbon-ornament'); await p.evaluate(() => document.querySelector('[data-share]').scrollIntoView({ block: 'center', behavior: 'instant' })); await p.click('[data-share] summary'); await wait(200);
+    const a = await p.evaluate(() => { const d = document.querySelector('[data-share]'), r = d.querySelector('.shx').getBoundingClientRect(), l = [...d.querySelectorAll('.shs a')], at = document.elementFromPoint(r.left + r.width / 2, r.bottom - 30); return d.open && d.contains(at) && r.right <= innerWidth && l.length === 3 && l.every((x) => decodeURIComponent(x.href).includes('/products/ribbon-ornament')) && d.querySelector('input').value.endsWith('/products/ribbon-ornament'); });
+    await p.click('[data-share] [data-copy]'); await wait(200); const b = await p.$eval('[data-share] [data-copy]', (x) => x.classList.contains('ok')); await p.keyboard.press('Escape'); return a && b && p.$eval('[data-share]', (d) => !d.open);
+  });
+  await step('no input box shows an outline on any page', async () => {
+    const bad = []; let seen = 0;
+    for (const u of ['/', '/products/weekend-duffel', '/collections/all', '/collections', '/search?q=tote', '/cart', '/pages/contact-us', '/pages/wishlist', '/blogs/journal']) {
+      await go(u); const r = await p.evaluate(() => { const out = []; let n = 0; for (const x of document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea')) { x.focus(); if (document.activeElement !== x) continue; n++; if (getComputedStyle(x).outlineStyle !== 'none') out.push(x.name || x.className); } return { n, out }; });
+      seen += r.n; r.out.forEach((x) => bad.push(u + ' ' + x));
+    }
+    if (bad.length || seen < 15) throw new Error(seen + ' boxes, outlined: ' + bad.join(', ')); return true;
+  });
   await step('search suggests products', async () => { await p.type('header [name=q]', 'mug'); return until(() => document.querySelector('header [data-search-results] a .pic')); });
   await step('find a collection', async () => { await go('/collections'); await p.type('[data-find]', 'cap'); return p.evaluate(() => { const n = [...document.querySelectorAll('[data-patch]')].filter((x) => !x.hidden).length; return n > 0 && n < 6; }); });
   await step('color scheme changes and is kept', async () => { await click('[data-scheme-pick="s-scheme-3"]'); await go('/'); return p.evaluate(() => document.body.classList.contains('s-scheme-3')); });

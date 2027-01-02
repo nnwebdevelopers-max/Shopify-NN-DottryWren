@@ -479,7 +479,7 @@
     root.addEventListener('click', async (e) => {
       if (e.target.closest('[data-to-options]')) $('[data-info]', root).scrollIntoView({ behavior: 'smooth' });
       const copy = e.target.closest('[data-copy]');
-      if (copy) { const field = copy.previousElementSibling; try { await navigator.clipboard.writeText(field.value); } catch (err) { field.select(); document.execCommand('copy'); } copy.textContent = text.copied; }
+      if (copy) { const field = $('input', copy.parentElement); try { await navigator.clipboard.writeText(field.value); } catch (err) { field.select(); document.execCommand('copy'); } copy.classList.add('ok'); $('[data-copied]', root).textContent = text.copied; setTimeout(() => { copy.classList.remove('ok'); $('[data-copied]', root).textContent = ''; }, 2000); }
     });
     const id = $('[name=id]', root);
     if (id) loadPickup(root, id.value);
@@ -847,6 +847,8 @@
   });
 
   /* ---------- Small things ---------- */
+  document.addEventListener('click', (e) => $$('[data-share][open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', (e) => { const d = e.key === 'Escape' && $('[data-share][open]'); if (d) { d.open = false; $('summary', d).focus(); } });
   document.addEventListener('click', (e) => {
     const r = e.target.closest('[data-rail]');
     if (r) { const rail = railOf(r.closest('section')); rail.scrollBy({ left: Number(r.dataset.rail) * rail.clientWidth * 0.8 }); }
