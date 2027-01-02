@@ -43,6 +43,7 @@ async function layout(names, n) {
           const el = [...document.querySelectorAll('main *, header *, footer *')].filter((e) => e.getBoundingClientRect().right > W + 1 && !e.closest('.rail, .quilt, .stg, .cmpw, .cgr, .heads, .thx, dialog, .pills')).slice(0, 3).map((e) => e.nodeName + '.' + e.className);
           out.push(`wider than the screen: ${document.documentElement.scrollWidth} ${el}`);
         }
+        const soc = document.querySelector('.top .soc'); if (soc && !soc.getBoundingClientRect().height) out.push('social icons are hidden');
         const text = document.body.innerText;
         const m = text.match(/Liquid (error|syntax)[^\n]*|translation missing[^\n]*/i);
         if (m) out.push(m[0]);
@@ -119,6 +120,19 @@ async function shopping(n, part) {
   await step('wishlist saves a product', async () => { await click('.tiles [data-wish]'); await go('/pages/wishlist'); return until(() => document.querySelectorAll('[data-wish-list] > *').length === 1); });
   await step('compare page shows both', async () => { await go('/pages/compare'); return until(() => document.querySelectorAll('.cmpc').length === 2); });
   await go('/cart');
+  const openAt = () => p.evaluate(() => [...document.querySelectorAll('[data-menu]')].findIndex((m) => m.classList.contains('open')));
+  await step('header stays in view and menus open on hover', async () => {
+    await go('/'); await p.setViewport({ width: 1280, height: 860 }); await p.evaluate(() => scrollTo(0, 700)); await wait(400);
+    if (await p.$eval('[data-header]', (h) => Math.round(h.getBoundingClientRect().top)) !== 0) return false;
+    const tops = await p.$$('[data-menu] > button'); await tops[1].hover(); await wait(400); const one = await openAt(); await tops[0].hover(); await wait(400); const two = await openAt();
+    await p.mouse.move(640, 820); await wait(500); return one === 1 && two === 0 && (await openAt()) === -1;
+  });
+  await step('search box has no outline when clicked', async () => { await p.click('.search input[type=search]'); return p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle === 'none'); });
+  await step('home product tabs switch and slide', async () => {
+    await p.evaluate(() => document.querySelectorAll('.ptl [role=tab]')[1].click()); const s = () => p.evaluate(() => { const panes = [...document.querySelectorAll('.ptabs [role=tabpanel]')], at = panes.findIndex((x) => !x.hidden), r = panes[at].querySelector('.rail'); return { at, n: r.children.length, left: r.scrollLeft }; });
+    const a = await s(); await click('.pta [data-rail="1"]'); await wait(900); const b = await s(); return a.at === 1 && a.n === 10 && a.left === 0 && b.left > 100;
+  });
+  await step('a product with few pictures has small thumbnails', async () => { await go('/products/ribbon-ornament'); return p.$$eval('.qp', (l) => l.every((x) => x.getBoundingClientRect().width <= 113)); });
   await step('search suggests products', async () => { await p.type('header [name=q]', 'mug'); return until(() => document.querySelector('header [data-search-results] a .pic')); });
   await step('find a collection', async () => { await go('/collections'); await p.type('[data-find]', 'cap'); return p.evaluate(() => { const n = [...document.querySelectorAll('[data-patch]')].filter((x) => !x.hidden).length; return n > 0 && n < 6; }); });
   await step('color scheme changes and is kept', async () => { await click('[data-scheme-pick="s-scheme-3"]'); await go('/'); return p.evaluate(() => document.body.classList.contains('s-scheme-3')); });

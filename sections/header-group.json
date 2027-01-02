@@ -85,7 +85,8 @@
       "settings": {
         "menu": "main-menu",
         "name": "Dotty Wren",
-        "sticky": false
+        "sticky": true,
+        "hover": true
       }
     }
   },

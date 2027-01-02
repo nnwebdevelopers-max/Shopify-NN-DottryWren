@@ -22,7 +22,7 @@
     {%- endif -%}
     <a class="util" href="{{ routes.cart_url }}" data-cart-link aria-label="{{ 'header.cart' | t }}">{% render 'icon', name: 'bag', size: 24 %}<span class="ul">{{ 'header.cart' | t }}</span><span class="n" data-count="cart">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
   </div>
-  <nav class="nav" aria-label="{{ 'header.main' | t }}">
+  <nav class="nav" aria-label="{{ 'header.main' | t }}"{% if section.settings.hover %} data-hover{% endif %}>
     {%- for link in section.settings.menu.links -%}
       {%- liquid
         assign style = 'dropdown'
@@ -39,7 +39,7 @@
         <div><a class="top1" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></div>
       {%- else -%}
         <div class="{% if style == 'dropdown' %}drop{% endif %}" data-menu{% if card %} {{ card.shopify_attributes }}{% endif %}>
-          <button type="button" aria-expanded="false" aria-controls="menu-{{ forloop.index }}">{{ link.title }}</button>
+          <button type="button" aria-expanded="false" aria-controls="menu-{{ forloop.index }}"{% unless link.url == blank or link.url == '#' %} data-url="{{ link.url }}"{% endunless %}>{{ link.title }}</button>
           <div class="panel{% unless style == 'dropdown' %} pad{% endunless %}" id="menu-{{ forloop.index }}">{% render 'menu-panel', link: link, style: style, card: card %}</div>
         </div>
       {%- endif -%}
@@ -87,7 +87,14 @@
       "type": "checkbox",
       "id": "sticky",
       "label": "Keep the header in view",
-      "default": false
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hover",
+      "label": "Open menus on hover",
+      "default": true,
+      "info": "Touch screens and keyboards still open menus with a tap or Enter"
     }
   ],
   "blocks": [

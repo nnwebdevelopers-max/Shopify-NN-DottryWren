@@ -758,21 +758,49 @@
   /* ---------- Header ---------- */
   const menus = $$('[data-menu]');
   const shutMenus = (except) => menus.forEach((m) => { if (m !== except) { m.classList.remove('open'); const b = $('button', m); b.classList.remove('sel'); b.setAttribute('aria-expanded', 'false'); } });
+  const openMenu = (m) => { shutMenus(m); const b = $('button', m); m.classList.add('open'); b.classList.add('sel'); b.setAttribute('aria-expanded', 'true'); };
+  /* A mouse opens menus by pointing, and a click goes to that page. Touch and keyboard open them with a press. */
+  const hovers = !!$('.nav[data-hover]');
+  let menuTimer, pointer = '';
+  document.addEventListener('pointerdown', (e) => { pointer = e.pointerType; }, true);
+  if (hovers) menus.forEach((m) => {
+    m.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(menuTimer); menuTimer = setTimeout(() => openMenu(m), $('[data-menu].open') ? 60 : 120); });
+    m.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(menuTimer); menuTimer = setTimeout(() => shutMenus(), 220); });
+  });
+  const hdr = $('[data-header]');
+  if (hdr) { const measure = () => document.documentElement.style.setProperty('--hh', hdr.classList.contains('stay') ? hdr.offsetHeight + 'px' : '0px'); measure(); new ResizeObserver(measure).observe(hdr); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-menu] > button');
+    if (b && hovers && e.detail && pointer === 'mouse') { clearTimeout(menuTimer); if (b.dataset.url) location.href = b.dataset.url; else openMenu(b.parentElement); return; }
     if (b) { const m = b.parentElement, on = !m.classList.contains('open'); shutMenus(); m.classList.toggle('open', on); b.classList.toggle('sel', on); b.setAttribute('aria-expanded', on); } else if (!e.target.closest('[data-menu]')) shutMenus();
   });
   document.addEventListener('keydown', (e) => {
     const m = e.key === 'Escape' && $('[data-menu].open');
     if (m) { shutMenus(); $('button', m).focus(); }
     const tab = e.target.closest('[role=tab]');
-    if (tab && ['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); const all = $$('[role=tab]', tab.parentElement), next = all[(all.indexOf(tab) + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length]; next.focus(); pickTab(next); }
+    if (tab && ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); const all = $$('[role=tab]', tab.parentElement), next = all[(all.indexOf(tab) + (['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : -1) + all.length) % all.length]; next.focus(); pickTab(next); }
   });
   function pickTab(tab) {
     const box = tab.closest('[data-tabs]');
     $$('[role=tab]', box).forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+    paintRails();
   }
-  ['click', 'mouseover'].forEach((type) => document.addEventListener(type, (e) => { const t = e.target.closest('[role=tab]'); if (t) pickTab(t); }));
+  ['click', 'mouseover'].forEach((type) => document.addEventListener(type, (e) => { const t = e.target.closest('[role=tab]'); if (t && !(type === 'mouseover' && t.closest('[data-tabs="click"]'))) pickTab(t); }));
+
+  /* Arrows of sliding products: hidden when everything fits, faded at either end. */
+  const railOf = (box) => $$('.rail', box).find((r) => !r.closest('[hidden]'));
+  function paintRails() {
+    $$('[data-rails]').forEach((s) => {
+      const r = railOf(s), box = $('[data-rail-arrows]', s), more = r.scrollWidth - r.clientWidth;
+      box.classList.toggle('none', more < 4);
+      $('[data-rail="-1"]', box).disabled = r.scrollLeft < 4;
+      $('[data-rail="1"]', box).disabled = r.scrollLeft > more - 4;
+    });
+  }
+  $$('[data-rails] .rail').forEach((r) => r.addEventListener('scroll', paintRails, { passive: true }));
+  window.addEventListener('resize', paintRails);
+  paintRails();
+  document.addEventListener('shopify:block:select', (e) => { if (e.target.matches('[role=tab]')) pickTab(e.target); });
 
   $$('[data-rotate]').forEach((r) => {
     const items = [...r.children];
@@ -821,7 +849,7 @@
   /* ---------- Small things ---------- */
   document.addEventListener('click', (e) => {
     const r = e.target.closest('[data-rail]');
-    if (r) { const rail = $('.rail', r.closest('section')); rail.scrollBy({ left: Number(r.dataset.rail) * rail.clientWidth * 0.8 }); }
+    if (r) { const rail = railOf(r.closest('section')); rail.scrollBy({ left: Number(r.dataset.rail) * rail.clientWidth * 0.8 }); }
     const big = e.target.closest('[data-big]');
     if (big) { const on = document.documentElement.classList.toggle('big-text'); big.setAttribute('aria-pressed', on); store.set('big', on); }
   });
