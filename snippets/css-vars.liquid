@@ -11,6 +11,12 @@
     --fh: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
     --fb: {{ settings.body_font.family }}, {{ settings.body_font.fallback_families }};
     --fs: {{ settings.script_font.family }}, {{ settings.script_font.fallback_families }};
+    {% if settings.page_width == 'boxed' %}--pw: {{ settings.page_max }}px;{% endif %}
+    {% case settings.heading_align %}{% when 'left' %}--al: left; --hj: space-between; --aj: flex-start; --ml: 0; --mr: auto;{% when 'center' %}--al: center; --hj: center; --aj: center; --ml: auto; --mr: auto;{% when 'right' %}--al: right; --hj: flex-end; --aj: flex-end; --ml: auto; --mr: 0;{% endcase %}
+    {% case settings.section_space %}{% when 'small' %}--sp: .55;{% when 'large' %}--sp: 1.4;{% endcase %}
+    {% case settings.button_shape %}{% when 'soft' %}--br: 12px;{% when 'square' %}--br: 0px;{% endcase %}
+    --hs: {{ settings.heading_scale | divided_by: 100.0 }};
+    --ts: {{ settings.text_size }}px;
   }
   {% for scheme in settings.color_schemes -%}
     {%- if settings.show_color_bar or scheme.id == settings.color_scheme.id or request.design_mode -%}

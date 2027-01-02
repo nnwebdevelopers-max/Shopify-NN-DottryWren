@@ -1,9 +1,10 @@
+{% render 'section-style', section: section %}
 <div class="pad tb">{%- assign title = 'search.title' | t -%}{% render 'breadcrumbs', title: title %}<h1>{{ title }}</h1></div>
-<section class="pad sec" data-listing="{{ section.id }}">
+<section class="pad sec{% if section.settings.filter_side == 'right' %} fr{% endif %}" data-listing="{{ section.id }}" data-side="{% unless section.settings.filters_open %}off{% endunless %}" data-start="{{ section.settings.start_view }}">
   <form class="search bigs" action="{{ routes.search_url }}" method="get" role="search" data-search><input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'search.label' | t }}" placeholder="{{ section.settings.hint | escape }}"><input type="hidden" name="type" value="product"><button type="submit" aria-label="{{ 'search.title' | t }}">{% render 'icon', name: 'search' %}</button></form>
   {%- if search.performed -%}
     <p style="margin: 22px 0 28px; font-size: 19px">{%- if search.results_count == 0 and search.filters.size == 0 -%}{{ 'search.none' | t: terms: search.terms }}{%- else -%}{{ 'search.found' | t: terms: search.terms }}{%- endif -%}</p>
-    {% render 'listing', results: search, per_page: section.settings.per_page, base_url: routes.search_url, sort_by: search.sort_by, default_sort: search.default_sort_by, show_filters: true, variant_filters: section.settings.variant_filters, hide_options: section.settings.hide_options %}
+    {% render 'listing', results: search, per_page: section.settings.per_page, base_url: routes.search_url, sort_by: search.sort_by, default_sort: search.default_sort_by, show_filters: section.settings.show_filters, variant_filters: section.settings.variant_filters, hide_options: section.settings.hide_options %}
   {%- endif -%}
 </section>
 {% schema %}
@@ -37,6 +38,171 @@
       "id": "hide_options",
       "label": "Options to leave out",
       "info": "For example: Strap length, Closure"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Items in a row on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "filter_side",
+      "label": "Filters",
+      "options": [
+        {
+          "value": "left",
+          "label": "On the left"
+        },
+        {
+          "value": "right",
+          "label": "On the right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "filters_open",
+      "label": "Start with filters open",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "start_view",
+      "label": "Start with",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid view"
+        },
+        {
+          "value": "list",
+          "label": "List view"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sort menu",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view",
+      "label": "Show grid and list buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show number of products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
     }
   ]
 }

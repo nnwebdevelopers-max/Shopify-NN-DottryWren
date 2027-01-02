@@ -1,4 +1,5 @@
-<section class="pad news nw" id="news-{{ section.id }}">
+{% render 'section-style', section: section %}
+<section class="pad news nw{% if section.settings.layout == 'stack' %} one{% endif %}" id="news-{{ section.id }}">
   <div><h2>{{ section.settings.heading }}</h2><p style="margin-top: 12px; font-size: 19px">{{ section.settings.text }}</p></div>
   {%- assign form_id = 'news-form-' | append: section.id -%}
   {%- form 'customer', id: form_id -%}
@@ -6,7 +7,7 @@
     {%- if form.posted_successfully? -%}
       <p class="okm" role="status">{{ 'newsletter.done' | t }}</p>
     {%- else -%}
-      <div style="display: flex; gap: 10px"><input type="email" name="contact[email]" required autocomplete="email" aria-label="{{ 'newsletter.email' | t }}" placeholder="{{ 'newsletter.email' | t }}" class="pill"><button type="submit" class="btn" style="min-height: 56px">{{ 'newsletter.button' | t }}</button></div>
+      <div style="display: flex; gap: 10px"><input type="email" name="contact[email]" required autocomplete="email" aria-label="{{ 'newsletter.email' | t }}" placeholder="{{ 'newsletter.email' | t }}" class="pill"><button type="submit" class="btn" style="min-height: 56px">{% if section.settings.button != blank %}{{ section.settings.button }}{% else %}{{ 'newsletter.button' | t }}{% endif %}</button></div>
       {%- if form.errors -%}<p class="err" role="alert" style="margin-top: 12px">{{ 'newsletter.error' | t }}</p>{%- endif -%}
       <p style="margin-top: 12px; font-size: 15px">{{ section.settings.note }}</p>
     {%- endif -%}
@@ -33,6 +34,184 @@
       "id": "note",
       "label": "Small note",
       "default": "Leave whenever you like."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button text",
+      "info": "Leave empty for Sign up"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "side",
+          "label": "Text beside the box"
+        },
+        {
+          "value": "stack",
+          "label": "Text above the box"
+        }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "space_top",
+      "label": "Space above",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "space_bottom",
+      "label": "Space below",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "all",
+          "label": "All screens"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop only"
+        },
+        {
+          "value": "phone",
+          "label": "Phones only"
+        }
+      ],
+      "default": "all"
     }
   ],
   "presets": [

@@ -226,10 +226,63 @@
     },
     "newsletter": {
       "type": "newsletter"
+    },
+    "products": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "name": "New arrivals",
+            "collection": "new-arrivals",
+            "count": 10,
+            "link_text": "See all new arrivals"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "name": "Best sellers",
+            "collection": "all",
+            "count": 10,
+            "link_text": "See everything"
+          }
+        },
+        "tab_3": {
+          "type": "tab",
+          "settings": {
+            "name": "On sale",
+            "collection": "sale",
+            "count": 10,
+            "link_text": "See all offers"
+          }
+        },
+        "tab_4": {
+          "type": "tab",
+          "settings": {
+            "name": "Drinkware",
+            "collection": "drinkware",
+            "count": 10,
+            "link_text": "See all drinkware"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2",
+        "tab_3",
+        "tab_4"
+      ],
+      "settings": {
+        "heading": "Shop our favorites",
+        "text": "",
+        "columns": 4
+      }
     }
   },
   "order": [
     "hero",
+    "products",
     "wall",
     "pair",
     "quick",

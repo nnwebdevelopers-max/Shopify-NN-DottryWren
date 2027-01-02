@@ -90,13 +90,18 @@
     "in_stock": "In stock",
     "sold_out": "Sold out",
     "quantity": "Quantity",
+    "secure": "Secure payments.",
+    "secure_text": "Your details are protected.",
     "share": "Share this",
     "link": "Product link",
     "copy": "Copy link",
-    "show_less": "Show less",
-    "show_more": "Show more",
-    "secure": "Secure payments.",
-    "secure_text": "Your details are protected.",
+    "share_x": "Post on X",
+    "post": "Post",
+    "share_facebook": "Share on Facebook",
+    "share_short": "Share",
+    "share_pinterest": "Pin on Pinterest",
+    "pin": "Pin it",
+    "details": "Product details",
     "change": "Change",
     "larger_picture": "Larger picture",
     "full": "See full details",
@@ -155,6 +160,7 @@
   },
   "home": {
     "sample_collection": "Collection",
+    "products": "Products",
     "quick": "Quick links"
   },
   "contact": {
@@ -193,8 +199,11 @@
     "clear": "Clear wishlist",
     "empty": "Nothing saved yet. Use the heart on any product."
   },
+  "missing": {
+    "back": "Back to the shop",
+    "search": "Search instead"
+  },
   "blog": {
-    "see_all": "See all posts",
     "previous": "Previous post",
     "next": "Next post",
     "comments": "Comments",
@@ -205,10 +214,6 @@
     "send": "Post comment",
     "topics": "Topics",
     "all": "All"
-  },
-  "missing": {
-    "back": "Back to the shop",
-    "search": "Search instead"
   },
   "compare": {
     "clear": "Clear all",

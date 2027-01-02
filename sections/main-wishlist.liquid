@@ -1,3 +1,4 @@
+{% render 'section-style', section: section %}
 <div class="pad tb">{% render 'breadcrumbs', title: page.title %}<h1>{{ page.title }}</h1><p>{{ section.settings.text }}</p></div>
 <section class="pad sec"><div class="tbar" hidden data-wish-bar><p class="cnt" data-wish-n data-one="{{ 'wishlist.count_one' | t }}" data-many="{{ 'wishlist.count_many' | t }}"></p><button type="button" class="lk" data-wish-clear>{{ 'wishlist.clear' | t }}</button></div><div class="grid4" data-wish-list></div><div class="emp" data-wish-none hidden><p>{{ 'wishlist.empty' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.start' | t }}</a></div></section>
 {% schema %}
@@ -9,6 +10,109 @@
       "id": "text",
       "label": "Text",
       "default": "Saved on this device."
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Items in a row on desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_crumbs",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select",
+      "id": "banner",
+      "label": "Banner color",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Design default"
+        },
+        {
+          "value": "bg",
+          "label": "Page background"
+        },
+        {
+          "value": "pT",
+          "label": "Soft tint"
+        },
+        {
+          "value": "pri",
+          "label": "Main color"
+        },
+        {
+          "value": "sec",
+          "label": "Second color"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        }
+      ],
+      "default": "normal"
     }
   ]
 }

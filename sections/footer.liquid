@@ -1,5 +1,6 @@
-<footer class="pad ft">
-  <div class="foot">
+{% render 'section-style', section: section %}
+<footer class="pad ft{% if section.settings.align != 'left' %} fa{% endif %}" style="background: var(--{{ section.settings.bar_color }}); --fa: {{ section.settings.align }}; --fj: {% case section.settings.align %}{% when 'center' %}center{% when 'right' %}flex-end{% else %}flex-start{% endcase %}">
+  <div class="foot{% unless section.blocks.size == 5 %} fn{% endunless %}" style="--fc: {{ section.blocks.size | at_least: 1 }}">
     {%- for block in section.blocks -%}
       <div {{ block.shopify_attributes }}>
         {%- case block.type -%}
@@ -26,7 +27,7 @@
     {%- endfor -%}
   </div>
   <div class="ftb">
-    <div><p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.small_text }}</p>
+    <div>{%- if section.settings.show_copyright -%}<p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.small_text }}</p>{%- endif -%}
       {%- if section.settings.show_policies and shop.policies.size > 0 -%}<p>{%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a> {%- unless forloop.last %} · {% endunless -%}{%- endfor -%}</p>{%- endif -%}
     </div>
     {%- if section.settings.show_language or section.settings.show_country -%}
@@ -75,6 +76,80 @@
       "id": "show_language",
       "label": "Show language picker",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_copyright",
+      "label": "Show copyright line",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "bar_color",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ink",
+          "label": "Dark"
+        },
+        {
+          "value": "deep",
+          "label": "Deep color"
+        }
+      ],
+      "default": "ink"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Page width",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Same as theme settings"
+        },
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "1600",
+          "label": "Wide"
+        },
+        {
+          "value": "1200",
+          "label": "Medium"
+        },
+        {
+          "value": "900",
+          "label": "Narrow"
+        }
+      ],
+      "default": "theme"
     }
   ],
   "blocks": [

@@ -19,7 +19,7 @@
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
-  <body class="vl scheme s-{{ settings.color_scheme.id }} pics-{{ settings.picture_fit }}" data-scheme="s-{{ settings.color_scheme.id }}">
+  <body class="vl scheme s-{{ settings.color_scheme.id }} pics-{{ settings.picture_fit }}{% unless settings.show_motion %} calm{% endunless %}{% if settings.card_align == 'center' %} cards-mid{% endif %}{% if settings.phone_columns == '1' %} phone-1{% endif %}{% unless settings.show_dots %} no-dots{% endunless %}{% unless settings.show_card_button %} no-buy{% endunless %}{% unless settings.cart_select %} no-select{% endunless %}{% unless settings.cart_save %} no-save{% endunless %}" data-scheme="s-{{ settings.color_scheme.id }}">
     <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>

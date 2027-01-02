@@ -20,6 +20,8 @@ npm run test:store    # browser tests against the running local site
 
 Run some pages only with `node tests/store/run.js home,cart,shopping`. Set `SITE` if the local site uses another port.
 
+`node tests/store/settings.js` switches the layout, menu and display settings, measures the pages, and puts the files back. Run it on its own, because it changes the local site while it works.
+
 ## Things a shop owner sets up
 
 - **Color schemes:** Theme settings > Colors. Eight schemes, all editable. The Colors bar for shoppers can be turned off.
